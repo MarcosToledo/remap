@@ -1,0 +1,10 @@
+aberto 1 [64, 72, 45]
+arrasta 1 p/ 0 [0, 72, 45]
+arrasta 2 p/ 100 [0, 100, 45]
+toque -1 no 3 [0, 100, 44]
+toques +2 no 3 [0, 100, 46]
+nao salvo 1
+CHOOSE 7
+volta 1
+fecha segurando
+toque curto no nome 2

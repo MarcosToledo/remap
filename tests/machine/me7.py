@@ -1,0 +1,36 @@
+"""V6. Edicao: mesmas acoes na v0.9.6 e na nova (cada uma com os toques da sua tela)."""
+import json; import me; from me import *
+B='/root/work/out/M7.bin'; CARD1=json.load(open(B+'.sym'))['card1']
+PT={(70,420):(218,410),(590,420):(88,410),(720,420):(712,410),(320,420):(450,410),(590,200):(88,200),(400,222):(400,222)}
+for i in range(9): PT[bl(i)]=bl(i)
+def vai(t): return PT.get(t,t)
+def nova_tela(a): return tuple(vai(x) if isinstance(x,tuple) else x for x in a)
+def inteira(m,ch,k):
+    c=m.c
+    if c.rd(ST)!=2 or c.rd(0x20005442,1) or not c.rd(0x800affc4): return
+    a=m.img()
+    for w in (c.rd(0x2000547c),c.rd(0x800affc4),c.rd(CARD1)): 
+        if w: m.call(0x3298c,w)
+    m.call(0x10074); b=m.img(); d=ImageChops.difference(a,b).getbbox()
+    if d: ch.append(('PINTURA',k,d)); a.save(f'../out/pa{len(ch)}_{os.getpid()}.png'); b.save(f'../out/pb{len(ch)}_{os.getpid()}.png')
+def desce(y): return y-12 if y<=206 else 194+(y-206)*23//33 if y<239 else y-22
+_t=touch
+def touch6(m,x,y,p,dt=60):
+    if getattr(me,'NOVA',0) and 89<=y<=356: y=desce(y)
+    _t(m,x,y,p,dt)
+me.touch=touch6; me.inteira=inteira; me.B=B; S0=dict(S)
+def roda6(P,ks):
+    for k in ks: me.S[k]=[nova_tela(a) for a in S0[k]] if P==B else S0[k]
+    me.NOVA=P==B; return roda(P,ks)
+if __name__=='__main__':
+    p,d=int(sys.argv[1]),int(sys.argv[2]); ks=list(S0)[p::d]; a,b=roda6(A,ks),roda6(B,ks); n=0
+    for k in ks:
+        ok=a[k][:2]==b[k][:2]; n+=ok
+        if not ok:
+            for x,y in zip(a[k][0],b[k][0]):
+                if x!=y: print('DIFERE',k,'\n ',x,'\n ',y); break
+            else: print('DIFERE chamadas',k)
+        if b[k][2]: print(k,b[k][2])
+        z=b[k][0][-1]
+        if isinstance(z,str): print('erro',k,z,a[k][0][-1]==z)
+    print('iguais',n,'de',len(ks))

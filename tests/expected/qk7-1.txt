@@ -1,0 +1,3 @@
+nivel 128 ms 414 limpo None
+modelo guardado diferente do atual [1, 2, 8, 0, 0, 0, 0, 0, 2] None
+eq None

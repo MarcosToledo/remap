@@ -1,0 +1,32 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04      # its clang 18 gives the same bytes as the released builds
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip }
+      - run: sudo apt-get update -q && sudo apt-get install -yq clang-18 llvm-18 && echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with: { path: work/official.zip, key: official-v2.2 }
+      - name: Get the official V2.2 from Hotone
+        run: test -f work/official.zip || python3 tools/fetch_official.py work/official.zip
+        env: { FIRMWARE_URL: '${{ secrets.FIRMWARE_URL }}' }
+      - name: Build and test
+        run: python3 check.py work/official.zip
+      - run: python3 tools/make_builders.py work
+      # only the differences leave the runner, never a firmware file
+      - uses: actions/upload-artifact@v4
+        with: { name: builders, path: 'dist/*.html' }

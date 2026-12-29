@@ -1,0 +1,11 @@
+min 0
+max 100
+meio 50
+toques -2 +1: 45 44
++1 no maximo 100 limpo None
+close apertado None
+fechou True None 1
+segurar EDIT nao abre True
+e solta abre EDIT 2
+barra None
+toque curto abre 2

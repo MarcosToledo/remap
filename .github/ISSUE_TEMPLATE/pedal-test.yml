@@ -1,0 +1,12 @@
+name: Pedal test
+description: You installed Remap on a real Ampero Mini. Tell us how it went, even if all is well.
+labels: [pedal-test]
+body:
+  - type: input
+    id: version
+    attributes: { label: Version, description: "As shown in GLOBAL > About", placeholder: RemapOGV4 }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: What worked and what did not }
+    validations: { required: true }

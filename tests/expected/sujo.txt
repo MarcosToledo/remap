@@ -1,0 +1,12 @@
+inicio None
+tempo mudou None
+fs2 liga None
+fs1 desliga None
+ant None None
+prox None None
+nome None None
+presets None None
+menu None None
+fs1 None None
+fs2 None None
+bloco None None

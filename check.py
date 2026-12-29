@@ -1,0 +1,65 @@
+"""Builds both editions and runs the emulator tests. This is what GitHub runs on every change.
+
+    python3 check.py "Ampero Mini_firmware_V2.2.zip"
+
+Needs git, clang, llvm-objdump and:  pip install -r requirements.txt
+Takes about 2 minutes. A pass means the emulator found no difference. It does not replace a test on a real pedal.
+"""
+import os, re, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+HERE = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(HERE, "work", "test")
+
+
+def same(out):                      # "iguais 12 de 12": same behaviour as the base, in every sequence
+    m = re.findall(r"iguais (\d+) de (\d+)", out); return bool(m) and all(a == b and a != "0" for a, b in m)
+
+
+def has(*parts): return lambda out: all(p in out for p in parts)
+
+
+def golden(name):                   # deterministic tests: the output must be the recorded one
+    want = open(os.path.join(HERE, "tests", "expected", name + ".txt")).read().split("\n")
+    return lambda out: [l for l in out.split("\n") if not l.startswith("theme")] == want
+
+
+TESTS = [                           # name, folder, command, how to read the result
+    ("OG: play screen, no footswitch layer", "og", "inter4.py 0 0", same),
+    ("OG: play screen, other taps", "og", "inter4.py 1 1", same),
+    ("OG: CHOOSE follows the original path", "og", "q2.py", has("igual ao caminho original None", "para 2 None")),
+    ("OG: quick controls, values", "og", "q1.py", golden("q1")),
+    ("OG: quick controls, special types and lock", "og", "q4.py", golden("q4")),
+    ("OG: quick controls, random taps", "og", "q6.py 1 B", has("diferencas 0 pintura 0")),
+    ("Machine: play screen, no footswitch layer", "m", "inter7.py 0 1", same),
+    ("Machine: play screen, other taps", "m", "inter7.py 1 0", same),
+    ("Machine: menu and presets", "m", "mi7.py 0 4", same),
+    ("Machine: EDIT", "m", "me7.py 0 4", same),
+    ("Machine: EDIT, random taps", "m", "crue7.py 1", has("acoes 26 diferencas []")),
+    ("Machine: effect screen", "m", "ajt7.py 0 4", lambda o: "DIFERE" not in o and len(re.findall(r"^b\d ok \d+", o, re.M)) >= 2 and "saida ok" in o),
+    ("Machine: screen refresh", "m", "sujo.py ../out/M7.bin", golden("sujo")),
+    ("Machine: quick controls, values", "m", "qk7.py 0", golden("qk7-0")),
+    ("Machine: quick controls, special types", "m", "qk7.py 1", golden("qk7-1")),
+    ("Machine: quick controls, preset change and lock", "m", "qk7.py 2", golden("qk7-2")),
+]
+
+
+def run(test):
+    name, folder, cmd, good = test; t = time.time()
+    try:
+        r = subprocess.run([sys.executable] + cmd.split(), cwd=os.path.join(T, folder), capture_output=True, text=True, timeout=400,
+                           env={**os.environ, "OBJDUMP": os.environ.get("OBJDUMP", "llvm-objdump")})
+        ok, out = r.returncode == 0 and good(r.stdout), r.stdout + r.stderr
+    except subprocess.TimeoutExpired: ok, out = False, "timeout"
+    print("%s  %s (%d s)" % ("ok  " if ok else "FAIL", name, time.time() - t), flush=True)
+    if not ok: print("      %s/%s\n%s" % (folder, cmd, out[-3000:]), flush=True)
+    return ok
+
+
+def main(args):
+    if len(args) != 1: raise SystemExit(__doc__)
+    subprocess.run([sys.executable, os.path.join(HERE, "build.py"), args[0]], check=True)
+    subprocess.run(["bash", os.path.join(HERE, "tests", "prepare.sh")], check=True, stdout=subprocess.DEVNULL)
+    with ThreadPoolExecutor(os.cpu_count() or 2) as pool: results = list(pool.map(run, TESTS))
+    print("%d of %d tests passed" % (sum(results), len(results))); return 0 if all(results) else 1
+
+
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

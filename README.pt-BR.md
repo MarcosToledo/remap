@@ -1,0 +1,44 @@
+# Remap para a Hotone Ampero Mini
+
+[English](README.md)
+
+O Remap é um firmware gratuito e não oficial para a **Hotone Ampero Mini**. Cada footswitch liga os efeitos que você
+escolher, e a tela mostra o que cada um controla. Há duas edições, com as mesmas funções e visual diferente:
+**Remap OG** (tela preta) e **Remap Machine** (painel claro com teclas e faders).
+
+> [!CAUTION]
+> **O Remap OG V4 e o Remap Machine V7 só foram testados em emulador.** Ainda não rodaram numa pedaleira de verdade.
+> Instalar apaga os seus presets. A instalação é por sua conta e risco.
+
+## Instalar
+
+1. Baixe o **Ampero Mini Firmware V2.2** na [página de suporte da Hotone](https://www.hotone.com/support/12?expand=2).
+2. Baixe um montador na [página de Releases](../../releases): `RemapOGV4-builder.html` ou `RemapMachineV7-builder.html`.
+3. Abra no navegador e escolha o arquivo da Hotone. Salve o `.bin` que ele cria. O seu arquivo não é enviado a ninguém.
+4. No Ampero Editor, use **Export All Patches** e anote os ajustes de GLOBAL. Feche o editor e desligue a fonte e o USB.
+5. Segure o **footswitch 1** enquanto liga a fonte e depois conecte o USB.
+6. Abra o Ampero Editor, clique em **Update** e escolha o `.bin`. No fim, desligue e ligue a pedaleira e importe o backup.
+
+Para voltar atrás, instale o V2.2 da Hotone do mesmo jeito.
+
+## Montar a partir do código
+
+Você precisa de Python 3, Pillow, clang com suporte a ARM e do arquivo oficial da Hotone.
+
+```
+pip install pillow
+python3 build.py "Ampero Mini_firmware_V2.2.zip"
+```
+
+O código escrito entre a v0.1 e a v0.9.6 se perdeu. Essa parte existe só como diferença binária, em
+`patches/base-v0.9.6.remap`, e as duas edições partem dela.
+
+## Participar
+
+Relatos de teste na pedaleira, problemas e contribuições são bem-vindos: veja [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licença e créditos
+
+O código é aberto para leitura, mudança e distribuição **sem fins comerciais**, sob a [licença da Hotone](LICENSE). Pela
+definição da OSI, isso não é "open source". O Remap é feito em cima do
+[HSM Studio](https://github.com/hsmariotti/HSM_AMPERO_MINI_FIRMWARE), de hsmariotti. Veja [NOTICE.md](NOTICE.md).

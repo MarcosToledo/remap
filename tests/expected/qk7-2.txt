@@ -1,0 +1,7 @@
+preset trocou no arraste: valor do novo fica 20 None
+prox aberto [1] 1 None
+menu 1 None
+volta fechado 0 None
+trava fecha 0 None
+travado nao abre 0 1
+volume girando None

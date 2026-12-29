@@ -1,0 +1,21 @@
+# Push a tag such as RemapOGV4 or RemapMachineV7 to prepare its release. It stays a draft until you publish it.
+name: Prepare release
+on:
+  push:
+    tags: ['Remap*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draft the release
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}' }
+        run: |
+          test -f "patches/$TAG.remap"
+          python3 tools/make_builders.py
+          grep "$TAG.bin" patches/SHA256SUMS > SHA256SUMS
+          { echo "Download **$TAG-builder.html**, open it in your browser and choose Hotone's official V2.2 file. It makes the firmware for you."
+            echo; echo "Tested in an emulator only, unless the changelog says otherwise. See the README for the install steps."; } > notes.md
+          gh release create "$TAG" --draft --title "$TAG" --notes-file notes.md "dist/$TAG-builder.html" "patches/$TAG.remap" SHA256SUMS
