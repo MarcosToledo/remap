@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(HERE, "work"
 
 
 def same(out):                      # "iguais 12 de 12": same behaviour as the base, in every sequence
+    if re.search(r"(Name|Attribute|Type|Import)Error", out): return False     # A broken test fails the same way on both builds
     m = re.findall(r"iguais (\d+) de (\d+)", out); return bool(m) and all(a == b and a != "0" for a, b in m)
 
 
@@ -23,22 +24,22 @@ def golden(name):                   # deterministic tests: the output must be th
 
 
 TESTS = [                           # name, folder, command, how to read the result
-    ("OG: play screen, no footswitch layer", "og", "inter4.py 0 0", same),
-    ("OG: play screen, other taps", "og", "inter4.py 1 1", same),
-    ("OG: CHOOSE follows the original path", "og", "q2.py", has("igual ao caminho original None", "para 2 None")),
-    ("OG: quick controls, values", "og", "q1.py", golden("q1")),
-    ("OG: quick controls, special types and lock", "og", "q4.py", golden("q4")),
-    ("OG: quick controls, random taps", "og", "q6.py 1 B", has("diferencas 0 pintura 0")),
-    ("Machine: play screen, no footswitch layer", "m", "inter7.py 0 1", same),
-    ("Machine: play screen, other taps", "m", "inter7.py 1 0", same),
-    ("Machine: menu and presets", "m", "mi7.py 0 4", same),
-    ("Machine: EDIT", "m", "me7.py 0 4", same),
-    ("Machine: EDIT, random taps", "m", "crue7.py 1", has("acoes 26 diferencas []")),
-    ("Machine: effect screen", "m", "ajt7.py 0 4", lambda o: "DIFERE" not in o and len(re.findall(r"^b\d ok \d+", o, re.M)) >= 2 and "saida ok" in o),
-    ("Machine: screen refresh", "m", "sujo.py ../out/M7.bin", golden("sujo")),
-    ("Machine: quick controls, values", "m", "qk7.py 0", golden("qk7-0")),
-    ("Machine: quick controls, special types", "m", "qk7.py 1", golden("qk7-1")),
-    ("Machine: quick controls, preset change and lock", "m", "qk7.py 2", golden("qk7-2")),
+    ("OG: play screen, no footswitch layer", "og", "play_v4.py 0 0", same),
+    ("OG: play screen, other taps", "og", "play_v4.py 1 1", same),
+    ("OG: CHOOSE follows the original path", "og", "quick_choose.py", has("igual ao caminho original None", "para 2 None")),
+    ("OG: quick controls, values", "og", "quick.py", golden("quick")),
+    ("OG: quick controls, special types and lock", "og", "quick_cases.py", golden("quick_cases")),
+    ("OG: quick controls, random taps", "og", "quick_random.py 1 B", has("diferencas 0 pintura 0")),
+    ("Machine: play screen, no footswitch layer", "m", "play_v7.py 0 1", same),
+    ("Machine: play screen, other taps", "m", "play_v7.py 1 0", same),
+    ("Machine: menu and presets", "m", "menu_v7.py 0 4", same),
+    ("Machine: EDIT", "m", "edit_v7.py 0 4", same),
+    ("Machine: EDIT, random taps", "m", "edit_random_v7.py 1", has("acoes 26 diferencas []")),
+    ("Machine: effect screen", "m", "effect_v7.py 0 4", lambda o: "DIFERE" not in o and len(re.findall(r"^b\d ok \d+", o, re.M)) >= 2 and "saida ok" in o),
+    ("Machine: screen refresh", "m", "leftovers.py ../out/M7.bin", golden("leftovers")),
+    ("Machine: quick controls, values", "m", "quick_v7.py 0", golden("quick_v7-0")),
+    ("Machine: quick controls, special types", "m", "quick_v7.py 1", golden("quick_v7-1")),
+    ("Machine: quick controls, preset change and lock", "m", "quick_v7.py 2", golden("quick_v7-2")),
 ]
 
 

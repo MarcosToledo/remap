@@ -4,10 +4,10 @@ A,Z=0x8022eb75,0x802865e0
 import collections
 hits=collections.Counter(); cur=['boot']
 def h(u,acc,a,s,v,_): hits[(cur[0],acc,hex(u.reg_read(UC_ARM_REG_PC)))]+=1
-import uc
-orig=uc.CPU.__init__
+import emulator
+orig=emulator.CPU.__init__
 def init(s,p): orig(s,p); s.u.hook_add(UC_HOOK_MEM_WRITE|UC_HOOK_MEM_READ,h,begin=A,end=Z)
-uc.CPU.__init__=init
+emulator.CPU.__init__=init
 skin,st=int(sys.argv[1]),int(sys.argv[2])
 m=start(config.BUILT,skin); cur[0]=f'skin{skin} tela{st}'
 screen(m,1); tick(m,1,1)

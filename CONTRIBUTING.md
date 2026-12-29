@@ -9,12 +9,12 @@ You can write in English or Portuguese.
 ## Rules for code
 
 1. Never commit firmware files (`.bin`, `.zip`) or presets. `.gitignore` blocks them.
-2. Every patch checks the original bytes before replacing them. `montador.py` does this for you; keep it that way.
+2. Every patch checks the original bytes before replacing them. `patcher.py` does this for you; keep it that way.
 3. Never remove an original function of the pedal. What the screen shows can change, the function must stay.
 4. Keep the crash report screen.
 5. Do not use code from another mod unless its licence allows it, and credit it.
 6. Say in the pull request whether you tested on a pedal or only in the emulator.
-7. Write comments in English: capital first letter, no final period on a single phrase, and say why rather than what.
+7. Write names and comments in English. For comments: capital first letter, no final period on a single phrase, and say why rather than what.
    Section headers look like `/* ---- Effect screen ---- */`.
 8. Contributions are shared under the same non-commercial licence.
 
@@ -24,7 +24,7 @@ You can write in English or Portuguese.
 python3 check.py "Ampero Mini_firmware_V2.2.zip"
 ```
 
-If you change how the Machine keys are drawn (`pecas.py` or `design/`), run the build with `REMAP_RENDER=1` and Chrome
+If you change how the Machine keys are drawn (`pieces.py` or `design/`), run the build with `REMAP_RENDER=1` and Chrome
 installed, so the pictures in `design/rendered/` are made again.
 
 GitHub runs the same check on your pull request and leaves builder pages with your change under Artifacts.

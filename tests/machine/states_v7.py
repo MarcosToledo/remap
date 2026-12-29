@@ -1,7 +1,7 @@
-from v import *
+from scenes import *
 import os,signal
 from PIL import Image
-P='../fw/Ampero_Mini_custom_v0.9.6.bin'; m=nova(P); cena(m,tg=T); S=(5,7,8,10); W=Image.new('RGB',(1600,960))
+P='../fw/Ampero_Mini_custom_v0.9.6.bin'; m=new_machine(P); scene(m,tg=T); S=(5,7,8,10); W=Image.new('RGB',(1600,960))
 for i,st in enumerate(S):
     if not os.fork():
         signal.alarm(40); screen(m,st)

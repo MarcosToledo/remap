@@ -1,5 +1,5 @@
-from adj import *
-m=abre('../out/OG1.bin'); c=m.c; W=[]
+from effect import *
+m=open_screen('../out/OG1.bin'); c=m.c; W=[]
 def fw(c):
     d,a,n=c.r[0],c.r[1],c.r[2]; W.append((a,bytes(c.u.mem_read(d,n)))); c.r[0]=0
 c.stubs[0xd680]=fw

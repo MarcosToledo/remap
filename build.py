@@ -23,7 +23,7 @@ def main(args):
     released = dict(reversed(l.split()) for l in open(os.path.join(HERE, "patches", "SHA256SUMS")))
     for name in args[1:] or EDITIONS:
         out = os.path.join(WORK, EDITIONS[name])
-        subprocess.run([sys.executable, os.path.join(HERE, "firmware", name, "montar.py"), out],
+        subprocess.run([sys.executable, os.path.join(HERE, "firmware", name, "build.py"), out],
                        check=True, env={**os.environ, "REMAP_BASE": base})
         new = open(out, "rb").read(); open(out[:-4] + ".remap", "wb").write(delta.make(official, new))      # the shareable differences
         same = hashlib.sha256(new).hexdigest() == released.get(EDITIONS[name])

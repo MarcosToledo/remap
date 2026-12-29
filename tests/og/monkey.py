@@ -1,6 +1,6 @@
-from adj import *
+from effect import *
 import random
-s=int(sys.argv[1]); R=random.Random(s); m=abre('../out/OG2.bin'); c=m.c; tap(m,400,290); tap(m,320,420); tk(m,4); import time
+s=int(sys.argv[1]); R=random.Random(s); m=open_screen('../out/OG2.bin'); c=m.c; tap(m,400,290); tap(m,320,420); tk(m,4); import time
 c.stubs[0xd680]=ret(0); t0=time.time(); k=0; seen=set()
 while time.time()-t0<40:
     k+=1; o=R.random()

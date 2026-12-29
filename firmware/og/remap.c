@@ -7,7 +7,7 @@
       with a line underneath. White is whatever is under the finger. Tapping BPM on the play screen taps the tempo.
    5. (V4) Holding the preset name opens the three Quick Access Para controls on the lower half of the play screen. */
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
-#include "letras.h"
+#include "letters.h"
 
 #define FW(t, a) ((t)((a) | 1u))
 #define B8(a)  (*(volatile u8 *)(a))
@@ -75,7 +75,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 #define GC B32(0x200083e8)                   /* emWin context; +0x1c = current font */
 static u32 smooth(u32 c, u32 font)
 {
-    static const u32 pair[][3] = JOST_PARES;
+    static const u32 pair[][3] = JOST_PAIRS;
     if (c < 32) return 0;
     for (u32 i = 0; i < sizeof pair / sizeof *pair; i++) if (pair[i][0] == font) return c <= pair[i][2] ? pair[i][1] : 0;
     return 0;

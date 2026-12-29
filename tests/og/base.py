@@ -1,4 +1,4 @@
-from uc import *
+from emulator import *
 from boot import *
 from demo import *
 MSG=0x82700000 if False else 0x82600000; ST=0x20008c38; PRE=0x200089e0

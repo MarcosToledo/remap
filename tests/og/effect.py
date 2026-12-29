@@ -1,9 +1,9 @@
 import os
-from v import *
+from scenes import *
 B=0x20005440
-PAR=0x200089e0+0x60
-def abre(P,bloco=7,sel=9):
-    m=nova(P); c=m.c; cena(m,tg=T,on=(1,2,3,7)); screen(m,2) if c.rd(ST)!=2 else None; tk(m,2)
+PARAMS_AT=0x200089e0+0x60
+def open_screen(P,block=7,sel=9):
+    m=new_machine(P); c=m.c; scene(m,tg=T,on=(1,2,3,7)); screen(m,2) if c.rd(ST)!=2 else None; tk(m,2)
     for i,v in enumerate((28,35,450)): c.wr(0x20008a26+30*7+2*i,v,2)
     return m
 def params(m):

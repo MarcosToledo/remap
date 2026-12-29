@@ -61,7 +61,7 @@ The results go to `work/`, and the script says whether they are identical to the
 | Folder | What is in it |
 |---|---|
 | `firmware/og`, `firmware/machine` | The C code of each edition and the Python that places it in the firmware |
-| `firmware/montador.py`, `firmware/linker.py` | The tools that write new code into the `.bin` |
+| `firmware/patcher.py`, `firmware/linker.py` | The tools that write new code into the `.bin` |
 | `patches/` | Differences from Hotone's V2.2: the common base and each release |
 | `tools/` | Patch tool and browser builder |
 | `tests/` | Emulator tests (`bash tests/prepare.sh`) |
@@ -69,8 +69,8 @@ The results go to `work/`, and the script says whether they are identical to the
 | `history/` | v0.1, as a diff on top of HSM Studio |
 
 The source written between v0.1 and v0.9.6 was lost. That part exists only as a patch, in `patches/base-v0.9.6.remap`.
-Both editions are built on top of it. Comments are in English; some file and function names are still in Portuguese
-(`montador` = builder, `montar` = build, `pecas` = pieces).
+Both editions are built on top of it. Names and comments are in English; the working notes and the text
+printed by the tests are still in Portuguese.
 
 ## Taking part
 

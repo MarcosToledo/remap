@@ -1,8 +1,8 @@
 import sys
-from v import *
+from scenes import *
 from unicorn import UC_HOOK_BLOCK,UC_HOOK_CODE
 from collections import Counter
-m=nova(sys.argv[1]); cena(m,tg=T); c=m.c
+m=new_machine(sys.argv[1]); scene(m,tg=T); c=m.c
 C=Counter(); cur=['?']
 c.u.hook_add(UC_HOOK_BLOCK,lambda u,a,s,_:C.__setitem__((cur[0],a),C[(cur[0],a)]+s/2.6))
 def e(n): return lambda u,a,s,_:cur.__setitem__(0,n)

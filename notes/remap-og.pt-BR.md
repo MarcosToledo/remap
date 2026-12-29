@@ -7,11 +7,11 @@
 - `RemapOGV2.bin`: V1 mais o que a Remap Machine tinha (volume do preset e tempo, IN ao OUT na EDIT, cadeia no ajuste, lista em paginas). Fonte em `v2/`.
 - `RemapOGV1.bin`: v0.9.6 mais Jost e tela de ajuste. Fonte em `v1/`.
 
-Parte do .bin da v0.9.6 (``). Montar: `python3 montar.py RemapOGV4.bin`.
+Parte do .bin da v0.9.6 (``). Montar: `python3 build.py RemapOGV4.bin`.
 Usa (pasta de trabalho original) e a Jost em (pasta de trabalho original). Precisa de clang, llvm e Pillow.
 
-- `remap.c`: tela de ajuste nova e troca de letra na hora de desenhar. `letras.h` é gerado.
-- `montar.py`: gera a Jost suavizada nos tamanhos da Hotone, posiciona os controles e grava os remendos.
+- `remap.c`: tela de ajuste nova e troca de letra na hora de desenhar. `letters.h` é gerado.
+- `build.py`: gera a Jost suavizada nos tamanhos da Hotone, posiciona os controles e grava os remendos.
 - `testes/`: emulador (Unicorn). Copiar para `work/test/og`, com `work/test/tools` e o emulador da v0.1 (ver `../tela-de-ajuste/LEIAME.md`).
 
 O que convém saber:
@@ -26,15 +26,15 @@ V2:
 - Tela do volume: a janela 0x80C da EDIT (10o lugar, que a v0.9.6 tirava da tela). Fechada fica transparente sobre o VOL; aberta perde a transparencia e cobre os 800x480 (`level_window`).
 - O modelo e escolhido pelo caminho original (linha da lista escondida 0x831 + aviso 0x26), com as travas da Hotone.
 - `edit_background` desenha por cima do fundo original; `fs_card` por cima dos cartoes FS1 e FS2.
-- Testes: `c3.py SEMENTE` (EDIT igual a V1 nos mesmos toques), `volume_acaso.py SEMENTE`, `ajuste_v2.py`, `monkey.py SEMENTE`, `inter.py`, `telas2.py`.
+- Testes: `edit_random_v2.py SEMENTE` (EDIT igual a V1 nos mesmos toques), `level_random_v2.py SEMENTE`, `effect_v2.py`, `monkey.py SEMENTE`, `play_v2.py`, `other_screens.py`.
 
 V3:
-- Cores (`cores` em montar.py): dourado = ligado E respondendo a um footswitch (TARGETS e FS_LAYER); claro = ligado; cinza = desligado; branco = dedo em cima. Botao = letra clara, risco 5A5D52.
+- Cores (`colors` em build.py): dourado = ligado E respondendo a um footswitch (TARGETS e FS_LAYER); claro = ligado; cinza = desligado; branco = dedo em cima. Botao = letra clara, risco 5A5D52.
 - As contas RGB para BGR da v0.9.6 tinham mascaras 0xBE00 e 0x7B que so serviam para as cores antigas; viraram 0xFF00 e 0xFF.
 - BPM: a zona 10 da tela de tocar ja chamava o TAP TEMPO (0x1F04C) no menu; `bpm_zone` a devolve para x >= 620, y 86 a 129. Antes esse toque caia em NEXT ou no nome.
 - Na EDIT o bloco na moldura e 0x800AF788(), nao EDIT(6), que so vale no ajuste.
 - O marrom que resta nas telas da Hotone nao vem da tabela de cores em 0x8009939C (trocar la nao mudou nada).
-- Testes: `g5.py` (BPM), `lock.py`, `g8.py` (botao de ligar), `c33.py`, `c43.py`, `c53.py`, `inter3.py`.
+- Testes: `tap_tempo.py` (BPM), `lock.py`, `edit_colors.py` (botao de ligar), `edit_random_v3.py`, `level_random_v3.py`, `effect_v3.py`, `play_v3.py`.
 
 V4:
 - `play_paint`, `play_touch` e `play_tick` envolvem as rotinas da tela de tocar da v0.9.6 (chamadas em 0x800A39DC, 0x800A39E4 e 0x800A3936).
@@ -42,4 +42,4 @@ V4:
 - Parametro: 0x14110 le, 0x141D0 minimo, 0x14300 maximo, 0x2871C grava (a mesma da tela de ajuste da Hotone).
 - CHOOSE usa o caminho do EXP PEDAL do menu (0x800AED8C) e `exp_tick` escolhe a linha 1 da lista 0x830 (selecao em +0x90) e avisa 0x45024.
 - Os footswitches fisicos nao passam por essas rotinas: seguem o caminho original (0x800A0291).
-- Testes: `q1.py`, `q2.py` (CHOOSE igual ao caminho original), `q4.py` (casos), `q6.py SEMENTE A|B` (ao acaso), `q8.py` (custo).
+- Testes: `quick.py`, `quick_choose.py` (CHOOSE igual ao caminho original), `quick_cases.py` (casos), `quick_random.py SEMENTE A|B` (ao acaso), `quick_cost.py` (custo).

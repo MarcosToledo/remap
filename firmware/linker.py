@@ -1,4 +1,4 @@
-"""Compiler driver and linker of HSM Studio (assemble.py), used as a library by montador.py.
+"""Compiler driver and linker of HSM Studio (assemble.py), used as a library by patcher.py.
 Copyright HSM Studio (hsmariotti), same non-commercial licence. Set BASE before link()."""
 import hashlib
 import os

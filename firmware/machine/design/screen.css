@@ -1,21 +1,21 @@
-.tela{position:absolute;left:0;top:0;width:800px;height:480px;overflow:hidden;background:#DED7C5;color:#4A4438;font-family:Jost,sans-serif;font-weight:600;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.tela *{box-sizing:border-box}
+.screen{position:absolute;left:0;top:0;width:800px;height:480px;overflow:hidden;background:#DED7C5;color:#4A4438;font-family:Jost,sans-serif;font-weight:600;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.screen *{box-sizing:border-box}
 .cap{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;cursor:pointer;transition:transform .07s,box-shadow .07s;
  --f:#F3EEE1;--l:#A0967D;--b:#7F765F;--t:#FFFDF6;background:var(--f);border:2px solid var(--b);box-shadow:inset 0 2px 0 var(--t),0 6px 0 var(--l),0 9px 7px rgba(60,52,36,.32)}
 .cap.off{--f:#EAE4D5;color:#4A4438}
 .cap.on{--f:#4A4438;--l:#1D1A13;--b:#2A261D;--t:#77705D;color:#F6EDD6}
-.cap.esc{--f:#4A4438;--l:#26221A;--b:#8B8370;--t:#77705D;color:#F6EDD6;box-shadow:inset 0 2px 0 var(--t),0 4px 0 #6A6250}
-.cap.luz{--f:#F7BE59;--l:#A8721A;--b:#4A4438;--t:#FFE6B0;color:#1E1A12}
+.cap.dark{--f:#4A4438;--l:#26221A;--b:#8B8370;--t:#77705D;color:#F6EDD6;box-shadow:inset 0 2px 0 var(--t),0 4px 0 #6A6250}
+.cap.lit{--f:#F7BE59;--l:#A8721A;--b:#4A4438;--t:#FFE6B0;color:#1E1A12}
 .cap.fsoff{--f:#35312A;--l:#14120D;--b:#1B1812;--t:#8B8370;color:#F6EDD6}
 .cap.fs{overflow:hidden;box-shadow:inset 0 4px 0 var(--t),inset 5px 0 0 rgba(255,255,255,.14),inset -5px 0 0 rgba(0,0,0,.16),0 0 9px 3px rgba(60,52,36,.36)}
 .cap.dn{transform:translateY(5px);box-shadow:inset 0 3px 5px rgba(40,34,22,.35),0 1px 0 var(--l)}
-.vidro .cap.dn{transform:translateY(3px)}
-.cap.pego{transform:translate(0,-9px) scale(1.05);box-shadow:inset 0 2px 0 var(--t),0 6px 0 var(--l),0 22px 18px rgba(50,42,26,.5);z-index:5}
-.cap.arr{transition:none;z-index:9;box-shadow:inset 0 2px 0 var(--t),0 6px 0 var(--l),0 24px 18px rgba(50,42,26,.55)}
-.arrastando .bloco:not(.arr){transition:transform .12s}
-.vidro{background:#12110E;box-shadow:0 0 0 5px #BDB59F,0 7px 0 3px #F5F0E2,inset 0 6px 8px #000;overflow:hidden}
+.glass .cap.dn{transform:translateY(3px)}
+.cap.held{transform:translate(0,-9px) scale(1.05);box-shadow:inset 0 2px 0 var(--t),0 6px 0 var(--l),0 22px 18px rgba(50,42,26,.5);z-index:5}
+.cap.drag{transition:none;z-index:9;box-shadow:inset 0 2px 0 var(--t),0 6px 0 var(--l),0 24px 18px rgba(50,42,26,.55)}
+.dragging .block:not(.drag){transition:transform .12s}
+.glass{background:#12110E;box-shadow:0 0 0 5px #BDB59F,0 7px 0 3px #F5F0E2,inset 0 6px 8px #000;overflow:hidden}
 .col{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hold i{display:block;height:100%;width:0}
-.enchendo .hold i{width:100%;transition:width .6s linear}
-.vaga{position:absolute;border-radius:11px;background:#C9C0AB;box-shadow:inset 0 4px 6px #8d846d;transition:left .12s,top .12s}
-@media(prefers-reduced-motion:reduce){.cap,.arrastando .bloco:not(.arr),.vaga{transition:none}}
+.filling .hold i{width:100%;transition:width .6s linear}
+.slot{position:absolute;border-radius:11px;background:#C9C0AB;box-shadow:inset 0 4px 6px #8d846d;transition:left .12s,top .12s}
+@media(prefers-reduced-motion:reduce){.cap,.dragging .block:not(.drag),.slot{transition:none}}

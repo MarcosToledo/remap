@@ -1,9 +1,9 @@
 import sys; sys.path.insert(0,'/root/work/../../firmware'); sys.dont_write_bytecode=True
-import montador,struct,capstone
-fw=montador.Firmware(); md=capstone.Cs(capstone.CS_ARCH_ARM,capstone.CS_MODE_THUMB); md.skipdata=True
+import patcher,struct,capstone
+fw=patcher.Firmware(); md=capstone.Cs(capstone.CS_ARCH_ARM,capstone.CS_MODE_THUMB); md.skipdata=True
 def d(a,b):
     pend={}
-    for i in md.disasm(fw.le(a,b-a),a):
+    for i in md.disasm(fw.read(a,b-a),a):
         x=''
         if i.mnemonic in('movw','mov.w') and '#' in i.op_str:
             r,v=i.op_str.split(', #'); 
