@@ -1,8 +1,16 @@
-# Push a tag such as RemapOGV4 or RemapMachineV7 to prepare its release. It stays a draft until you publish it.
-name: Prepare release
+# Actions > Publish release > Run workflow. Publishes the builders of the chosen editions on the Releases page.
+name: Publish release
 on:
-  push:
-    tags: ['Remap*']
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: What to publish
+        type: choice
+        options: [both, RemapOGV4, RemapMachineV7]
+      tested:
+        description: Already tested on a real pedal
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -10,12 +18,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Draft the release
-        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}' }
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}', EDITION: '${{ inputs.edition }}', TESTED: '${{ inputs.tested }}' }
         run: |
-          test -f "patches/$TAG.remap"
           python3 tools/make_builders.py
-          grep "$TAG.bin" patches/SHA256SUMS > SHA256SUMS
-          { echo "Download **$TAG-builder.html**, open it in your browser and choose Hotone's official V2.2 file. It makes the firmware for you."
-            echo; echo "Tested in an emulator only, unless the changelog says otherwise. See the README for the install steps."; } > notes.md
-          gh release create "$TAG" --draft --title "$TAG" --notes-file notes.md "dist/$TAG-builder.html" "patches/$TAG.remap" SHA256SUMS
+          if [ "$EDITION" = both ]; then set -- RemapOGV4 RemapMachineV7; else set -- "$EDITION"; fi
+          for V in "$@"; do
+            grep "$V.bin" patches/SHA256SUMS > SHA256SUMS
+            { echo "Download **$V-builder.html**, open it in your browser and choose Hotone's official V2.2 file. It makes the firmware for you."; echo
+              if [ "$TESTED" = true ]; then echo "Tested on a real pedal."; else echo "**Tested in an emulator only. It has not run on a real pedal yet.**"; fi
+              echo; echo "Installing erases your user presets. See the README for the steps."; } > notes.md
+            if [ "$TESTED" = true ]; then PRE=; else PRE=--prerelease; fi
+            gh release create "$V" $PRE --target "$GITHUB_SHA" --title "$V" --notes-file notes.md "dist/$V-builder.html" "patches/$V.remap" SHA256SUMS
+          done
