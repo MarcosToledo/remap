@@ -1,4 +1,4 @@
-"""Menu e presets: mesmos toques na v0.9.6 e na nova; o estado e a lista tem de andar iguais."""
+"""Menu and presets: same taps on v0.9.6 and on the new build. The state and the list must advance equally."""
 import sys,os,pickle,signal
 from mp import *
 from unicorn import UC_HOOK_CODE
@@ -7,7 +7,7 @@ def est(m):
     c=m.c; g=lambda a:c.rd(a,1)
     return (c.rd(ST),[g(a) for a in (0x800aed80,0x800aed81,0x800aed84,0x800aed85,0x800aed8c,0x800b0ca7,0x800b0ca8,0x800b0c38)],c.rd(0x800b0c40),bytes(c.u.mem_read(0x800b0c44,45)).hex(),c.rd(TEMPO,2))
 tile=lambda i:(140+253*(i%3),125+77*(i//3)); BACK=(80,40); LADO=(715,40)
-H='seg'   # segura
+H='seg'   # Hold
 S={}
 for i in range(6): S[f'menu{i}']=(1,dict(),[(200+400*(i&1),150+124*(i//2))])
 S['menu-voltar']=(1,{},[BACK]); S['menu-vazio']=(1,{},[(400,40)]); S['tap2']=(1,{},[(200,270)]*3)
@@ -21,7 +21,7 @@ for y in (84,86,89,91,166,168,243,245,473,475): S[f'by{y}']=(2,{},[(140,y)])
 def um(m,k,md,kw,s):
     c=m.c; ch=[]
     for a in (0x800a39f0,0x2d1e2,0x2d240): c.stubs[a]=(lambda a:lambda c:ch.append((hex(a),c.r[0],c.r[1])))(a)
-    c.stubs[0xd680]=lambda c:ch.append(('grava',hex(c.r[1]),bytes(c.u.mem_read(c.r[0],c.r[2])).hex()))   # flash
+    c.stubs[0xd680]=lambda c:ch.append(('grava',hex(c.r[1]),bytes(c.u.mem_read(c.r[0],c.r[2])).hex()))   # Flash
     c.stubs[0x22d68]=lambda c:ch.append(('carrega',c.r[0],c.r[1])); modo(m,md,**kw); tr=[]
     for t in s:
         seg=t[0]==H; x,y=t[-2:]
@@ -34,7 +34,7 @@ def um(m,k,md,kw,s):
         except Exception as e: tr.append(repr(e)); break
     return (tr,ch,m.img().tobytes())
 def roda(P,ks):
-    """liga uma vez e bifurca o processo para cada sequencia"""
+    """Boots once and forks the process for each sequence."""
     m=nova(P); o={}
     for k in ks:
         r,w=os.pipe(); pid=os.fork()

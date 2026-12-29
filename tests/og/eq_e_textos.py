@@ -12,7 +12,7 @@ for b,md in ((5,0),(5,1),(3,0),(4,0),(2,0)):
     for p in range((n+2)//3-1): tap(m,756,324); tk(m,2); ims.append(rest(m)); print(' pag',params(m)[3])
 folha(ims,'a10.png',4)
 from PIL import Image; a=Image.open('a10.png'); a.resize((a.width*6//10,a.height*6//10)).save('a10s.png')
-# maior nome e todos os textos de valor
+# Longest name and all value texts
 m=abre('../out/OG1.bin'); c=m.c
 def s(p): return bytes(c.u.mem_read(p,40)).split(b'\0')[0].decode('latin1') if p else ''
 import collections

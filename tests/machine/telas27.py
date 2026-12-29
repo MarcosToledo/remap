@@ -1,4 +1,4 @@
-"""Telas ainda nao refeitas: iguais pixel a pixel as da v0.9.6."""
+"""Screens not redrawn yet: pixel for pixel the same as v0.9.6."""
 from v import *
 import os,signal,hashlib
 R={}

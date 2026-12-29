@@ -1,4 +1,4 @@
-"""tela do volume: toques crus ao acaso; so volume e tempo mudam; pintura por partes = inteira"""
+"""Level screen: random raw taps. Only level and tempo change, and painting by parts matches a full paint."""
 from c33 import *
 s=int(sys.argv[1]); R=random.Random(s); m=novo('../out/OG3.bin'); c=m.c; g=lambda:mem(m)[4:]; v0=g(); w=m.call(0x322c0,c.rd(0x2000547c),0x80c)
 E=[]

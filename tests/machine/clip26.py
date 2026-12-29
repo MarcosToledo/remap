@@ -1,4 +1,4 @@
-"""Recorte ao acaso: caminho rapido e caminho de reserva (rotina original) pintam os mesmos pontos."""
+"""Random clipping: the fast path and the fallback (original routine) paint the same pixels."""
 import random
 from mp import *
 from unicorn import UC_HOOK_CODE

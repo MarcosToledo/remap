@@ -1,8 +1,8 @@
-"""Desenha as pecas da tela de tocar da Remap Machine e as converte para o formato do firmware.
+"""Draws the pieces of the Remap Machine screens and converts them to the firmware format.
 
-Cada peca sai de um HTML (mesmos estilos do prototipo) fotografado pelo Chrome, em RGB565 e
-comprimida em linhas de cor igual: (quantidade u8, cor u16). Os degrades sao so verticais, para
-que cada linha seja quase toda uma cor.
+Each piece comes from HTML (same styles as the prototype) photographed by Chrome, in RGB565 and
+compressed in runs of equal colour: (count u8, colour u16). Gradients are vertical only, so that
+each line is almost all one colour.
 """
 import math, os, struct, subprocess, sys, tempfile
 from PIL import Image, ImageDraw
@@ -11,8 +11,8 @@ sys.dont_write_bytecode = True
 INK, PANEL, FACE = '#4A4438', '#DED7C5', '#F3EEE1'
 JOST = os.path.abspath(os.environ.get('JOST', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts')))
 DESENHO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'design')
-FOTOS = os.path.join(DESENHO, 'rendered')     # pecas ja fotografadas; REMAP_RENDER=1 fotografa de novo com o Chrome
-FULL = 0x80427234          # tabela de rotinas da imagem; montar.py troca pela da Machine
+FOTOS = os.path.join(DESENHO, 'rendered')     # Pieces already photographed; REMAP_RENDER=1 photographs them again with Chrome
+FULL = 0x80427234          # Table of picture routines; montar.py replaces it with the Machine one
 
 
 def el(x, y, w, h, st='', c='', cls=''):
@@ -36,12 +36,12 @@ def facetas(w, h, cx):
 
 
 def lista():
-    """nome -> (largura, altura, html). Teclas: 5 px de margem dos lados, 1 em cima e 14 embaixo (altura da tecla e sombra)."""
+    """name -> (width, height, html). Keys: 5 px margin on the sides, 1 above and 14 below (key thickness and shadow)."""
     p = {}; fundo = lambda w, h, cor, c: el(0, 0, w, h, f'background:{cor};overflow:hidden', c)
     for v in ('k', 'off', 'on', 'luz'):
         for d in (0, 1):
             p[f'{v}{d}'] = (110, 85, cap(5, 1, 100, 70, v, d))
-            if v != 'k':                                       # com a moldura de escolhido: 7 px em volta, 11 embaixo
+            if v != 'k':                                       # With the selection frame: 7 px around, 11 below
                 p[f'esc_{v}{d}'] = (114, 88, el(0, 0, 114, 88, 'border:3px solid #4A4438;border-radius:20px;background:#F8F4E9') + cap(7, 7, 100, 70, v, d, 14))
     p['vidro'] = (110, 105, el(5, 5, 100, 90, 'border-radius:22px', '', 'vidro'))
     for d in (0, 1):
@@ -56,9 +56,9 @@ def lista():
     p['regua'] = (224, 233, cap(5, 1, 214, 218, 'k', 0, 16, el(9, 9, W - 18, 96, 'border-radius:12px;background:#12110E;box-shadow:inset 0 5px 7px #000,0 2px 0 #FFFDF6')
                  + el(14, 154, W - 28, 16, 'border-radius:9px;background:#2B2820;box-shadow:0 2px 0 #FFFDF6')))
     p['trilho'] = (100, 19, el(0, 0, 100, 16, 'border-radius:9px;background:#2B2820;box-shadow:0 2px 0 #F6F1E3'))
-    for i, (cor, bg) in enumerate(((INK, FACE), ('#F6EDD6', '#4A4438'))):      # barra do "segure"
+    for i, (cor, bg) in enumerate(((INK, FACE), ('#F6EDD6', '#4A4438'))):      # "Hold" bar
         p[f'barra{i}'] = (50, 11, fundo(50, 11, bg, el(0, 0, 50, 11, f'border:2px solid {cor};border-radius:9px')))
-    for i, (cor, bg) in enumerate(((INK, '#EFE7CE'), ('#1E1A12', '#F7BE59'))):  # etiqueta FS1 / FS2
+    for i, (cor, bg) in enumerate(((INK, '#EFE7CE'), ('#1E1A12', '#F7BE59'))):  # FS1 / FS2 label
         p[f'etq{i}'] = (40, 24, fundo(40, 24, bg, el(0, 0, 40, 24, f'border:2px solid {cor};border-radius:7px')))
     p['vaga'] = (244, 62, el(0, 0, 244, 62, 'border:2px dashed #A79F8A;border-radius:14px'))
     return p
@@ -85,13 +85,13 @@ def fotografa(itens, saida):
     return {n: im.crop(b) for n, b in lugar.items()}
 
 
-def cor565(p):          # vermelho nos bits baixos, como a v0.9.6 espera
+def cor565(p):          # Red in the low bits, as v0.9.6 expects
     r, g, b = p
     return (b * 31 + 127) // 255 << 11 | (g * 63 + 127) // 255 << 5 | (r * 31 + 127) // 255
 
 
 def comprime(im, tol=5):
-    """Junta vizinhos quase iguais (o Chrome pontilha os degrades) e grava a cor media de cada trecho."""
+    """Merges almost equal neighbours (Chrome dithers gradients) and stores the average colour of each run."""
     w, h = im.size; px = im.load(); o = bytearray()
     for y in range(h):
         x = 0
@@ -106,16 +106,16 @@ def comprime(im, tol=5):
 
 
 def figura(im, em, larga=False):
-    """Imagem emWin pronta para gravar no endereco `em`: cabecalho de 20 bytes + dados.
-    As largas guardam antes dos dados a largura e a altura desenhadas; o miolo estica ou encolhe."""
+    """emWin picture ready to be written at address `em`: 20-byte header + data.
+    Wide ones store the drawn width and height before the data; their middle stretches or shrinks."""
     w, h = im.size; d = comprime(im)
     if larga: return struct.pack('<HHHHIIIHH', w, h, w * 2, 16, em + 20, 0, FULL + 28, w, h) + d
     return struct.pack('<HHHHIII', w, h, w * 2, 16, em + 20, 0, FULL) + d
 
 
-# ---- letras ----
+# ---- Letters ----
 def fonte(glifos, H, base, cab, em, bits=2):
-    """glifos: {codigo: (mascara L, avanco)}, faixa contigua. `cab`: 36 bytes de uma fonte da v0.9.6."""
+    """glifos: {code: (L mask, advance)}, contiguous range. `cab`: 36 bytes of a v0.9.6 font."""
     cods = sorted(glifos); infos = b''; bm = b''; ini = em + 36 + 12 + 8 * len(cods); per = 8 // bits; mx = (1 << bits) - 1
     assert cods == list(range(cods[0], cods[-1] + 1))
     g = {}
@@ -124,7 +124,7 @@ def fonte(glifos, H, base, cab, em, bits=2):
         for y in range(H):
             for x in range(w): d[y * bpl + x // per] |= ((px[x, y] * mx + 127) // 255) << (8 - bits * (x % per + 1))
         g[c] = (w, av, bpl, bytes(d))
-    # cada letra comeca e termina com linhas vazias: o fim de uma serve de comeco da outra
+    # Every letter starts and ends with empty lines: the end of one serves as the start of the next
     ponta = lambda d: len(d) - len(d.lstrip(b'\0')); fim = lambda d: len(d) - len(d.rstrip(b'\0'))
     onde = {}; falta = sorted({v[3] for v in g.values() if any(v[3])}, key=lambda d: (-fim(d), d))
     while falta:
@@ -139,7 +139,7 @@ def fonte(glifos, H, base, cab, em, bits=2):
 
 
 def jost(peso, px, cods=range(32, 127)):
-    """Letras com a altura cortada no maior glifo usado. Devolve ({codigo: (mascara, avanco)}, altura, linha de base)."""
+    """Letters cropped to the tallest glyph used. Returns ({code: (mask, advance)}, height, baseline)."""
     from PIL import ImageFont
     F = ImageFont.truetype(f'{JOST}/Jost-{peso}.ttf', px); bb = {c: F.getbbox(chr(c), anchor='ls') for c in cods}
     top = -min(b[1] for b in bb.values()); bot = max(b[3] for b in bb.values()); g = {}
@@ -150,8 +150,8 @@ def jost(peso, px, cods=range(32, 127)):
 
 
 def icones(tmp, lado):
-    """Os 9 blocos, na ordem do firmware (FX1 FX2 AMP NR CAB EQ FX3 DLY RVB), como letras 'A' a 'I'. No jogo grande vem ainda:
-    J liga, K L < > de 24, M N de 36, O P ^ v de 36, Q R < > de 50, S T triangulos para cima e para baixo."""
+    """The 9 blocks, in firmware order (FX1 FX2 AMP NR CAB EQ FX3 DLY RVB), as letters 'A' to 'I'. The large set also has:
+    J power, K L < > at 24, M N at 36, O P ^ v at 36, Q R < > at 50, S T triangles up and down."""
     import json
     IC = json.loads(open(DESENHO + '/ic.js').read().split('=', 1)[1].strip().rstrip(';')); H = 52 if lado > 42 else lado; it = {}
     def poe(w, svg): it[65 + len(it)] = (w, H, el(0, 0, w, H, 'background:#000;color:#fff;display:flex;align-items:center;justify-content:center', svg))
@@ -172,8 +172,8 @@ def icones(tmp, lado):
 if __name__ == '__main__':
     P = fotografa(lista(), FOTOS + '/pecas.png'); t = 0
     for n, im in P.items(): z = len(figura(im, 0)); t += z; print(n, im.size, z)
-    print('figuras', t)
+    print('pictures', t)
     for a in ((600, 86), (600, 62), (600, 50), (600, 38), (600, 32), (600, 25), (600, 21), (600, 18), (500, 22)):
-        g, H, b = jost(*a); f = fonte(g, H, b, bytes(36), 0); print(a, 'altura', H, 'base', b, len(f), max(i.width for i, _ in g.values()))
+        g, H, b = jost(*a); f = fonte(g, H, b, bytes(36), 0); print(a, 'height', H, 'baseline', b, len(f), max(i.width for i, _ in g.values()))
     
-    for z in (48, 42): g, H, b = icones(FOTOS + '/icones-%d.png' % z, z); print('icones', z, len(fonte(g, H, b, bytes(36), 0)))
+    for z in (48, 42): g, H, b = icones(FOTOS + '/icones-%d.png' % z, z); print('icons', z, len(fonte(g, H, b, bytes(36), 0)))

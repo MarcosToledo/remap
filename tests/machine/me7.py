@@ -1,4 +1,4 @@
-"""V6. Edicao: mesmas acoes na v0.9.6 e na nova (cada uma com os toques da sua tela)."""
+"""EDIT: same actions on v0.9.6 and on the new build (each with the taps of its own screen)."""
 import json; import me; from me import *
 B='/root/work/out/M7.bin'; CARD1=json.load(open(B+'.sym'))['card1']
 PT={(70,420):(218,410),(590,420):(88,410),(720,420):(712,410),(320,420):(450,410),(590,200):(88,200),(400,222):(400,222)}

@@ -1,4 +1,4 @@
-"""Edicao: mesmos toques na v0.9.6 e na nova; estado igual, e a pintura por partes igual a pintura inteira."""
+"""EDIT: same taps on v0.9.6 and on the new build. State must match, and painting by parts must match a full paint."""
 import sys,os,pickle,signal
 from v import *
 A='/root/work/fw/Ampero_Mini_custom_v0.9.6.bin'; B='/root/work/out/M5.bin'
@@ -15,7 +15,7 @@ def per(m,n=1):
     try: tk(m,n)
     except Exception: return 'E'
 def inteira(m,ch,k):
-    """a tela que esta la tem de ser igual a uma pintura completa"""
+    """What is on screen must match a full paint."""
     c=m.c
     if c.rd(ST)!=2 or c.rd(0x20005442,1): return
     if not c.rd(0x800affc4): return

@@ -1,4 +1,4 @@
-# V3: marcar o tempo tocando no BPM; compara com a V2 os toques vizinhos
+# V3: tap the tempo on BPM; compares the neighbouring taps with V2
 from adj import *
 def zona(m,x,y):
     touch(m,x,y,1,0); z=m.c.rd(0x800aed85,1); f=m.c.rd(0x800aed84,1); m.c.wr(0x800aed84,0,1); m.c.wr(0x800aed85,0,1); m.c.wr(0x800aed80,0,1); return z if f else 0

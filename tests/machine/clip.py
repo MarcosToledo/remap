@@ -1,4 +1,4 @@
-"""Recorte: a rotina nova e a original tem de pintar os mesmos pontos com qualquer area visivel."""
+"""Clipping: the new routine and the original must paint the same pixels for any visible area."""
 import random
 from v import *
 from unicorn import UC_HOOK_CODE

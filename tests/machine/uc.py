@@ -1,4 +1,4 @@
-"""Emulador rapido (Unicorn) com a mesma interface do emulador da v0.1."""
+"""Fast emulator (Unicorn) with the same interface as the v0.1 emulator."""
 import sys,struct,time
 sys.dont_write_bytecode=True
 sys.path[:0]=['/root/work/m','/root/work/tools']
@@ -19,7 +19,7 @@ class CPU:
         s.tag='x'; u=s.u=Uc(UC_ARCH_ARM,UC_MODE_THUMB); u.ctl_set_cpu_model(UC_CPU_ARM_MAX)
         u.mem_map(0,0x100000); u.mem_map(RET,0x1000); u.mem_map(0x20000000,0x100000); u.mem_map(0x20200000,0x100000); u.mem_map(0x80000000,0x2800000); u.mem_map(0x40000000,0x2000000); u.mem_map(0xe0000000,0x100000)
         u.mem_write(0,lib.ROM['x']); u.mem_write(0x80000000,lib.RAM['x'])
-        u.reg_write(UC_ARM_REG_C1_C0_2,0xf<<20); u.reg_write(UC_ARM_REG_FPEXC,1<<30)   # a M7 tem precisao dupla; o modelo M7 do Unicorn nao
+        u.reg_write(UC_ARM_REG_C1_C0_2,0xf<<20); u.reg_write(UC_ARM_REG_FPEXC,1<<30)   # The M7 has double precision; Unicorn's M7 model does not
         u.mem_write(0xe000ed88,b'\xff\xff\xff\xff')
         for d,b in dtcm.tables('x'): u.mem_write(d,bytes(b))
         s.r=Regs(u); s.stubs={}; s.h={}

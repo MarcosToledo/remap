@@ -1,4 +1,4 @@
-"""Gera a folha de telas da RemapOGV2:  python3 telas.py FIRMWARE.bin SAIDA.png"""
+"""Makes the RemapOGV2 screen sheet:  python3 telas.py FIRMWARE.bin OUT.png"""
 from adj import *
 P,O=sys.argv[1:3]; ims=[]
 def st0(v):

@@ -1,4 +1,4 @@
-"""toques e arrastos crus ao acaso na tela de ajuste e na lista de modelos da nova: nada trava, e a tela sempre bate com a pintura inteira"""
+"""Random raw taps and drags on the effect screen and model list: nothing hangs, and the screen always matches a full paint."""
 from ajt import *
 R=random.Random(int(sys.argv[1])); signal.alarm(110); j=J(B); j.ini(R.randint(0,8)); c=j.c; n=0; est_=set()
 for i in range(28):

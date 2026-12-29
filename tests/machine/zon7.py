@@ -1,4 +1,4 @@
-"""Onde o dedo pega na tela de tocar: V6 contra V7 (so o BPM pode mudar) e a marcacao do tempo."""
+"""Where the finger grabs on the play screen: V6 against V7 (only BPM may change), and the tempo taps."""
 import random
 from v import *
 random.seed(5); r={}

@@ -1,4 +1,4 @@
-"""Controles rapidos: valores, limites, tipos especiais, troca de preset no meio, trava, sair e voltar; tela sempre limpa."""
+"""Quick controls: values, limits, special types, preset change midway, lock, leaving and returning. The screen stays clean."""
 import json,random
 from v import *
 B='../out/M7.bin'; QK=json.load(open(B+'.sym'))['quick']&~1

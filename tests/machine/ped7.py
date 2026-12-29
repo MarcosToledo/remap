@@ -1,4 +1,4 @@
-"""Footswitches fisicos: mesma mensagem de tecla na v0.9.6, na V7 e na V7 com os controles abertos."""
+"""Physical footswitches: same key message on v0.9.6, on V7 and on V7 with the quick controls open."""
 from v import *
 A='../fw/Ampero_Mini_custom_v0.9.6.bin'; B='../out/M7.bin'
 def roda(P,ab,fs,modo,key,evs,fid):

@@ -1,5 +1,5 @@
-"""Ajuste do efeito: mesma sequencia de acoes na v0.9.6 e na nova (cada uma com os toques da sua tela); estado e valores iguais,
-e a pintura por partes igual a pintura inteira.   ajt.py PARTE DE   |   ajt.py acaso SEMENTE"""
+"""Effect screen: same sequence of actions on v0.9.6 and on the new build (each with the taps of its own screen). State and
+values must match, and painting by parts must match a full paint.   ajt.py PART OF   |   ajt.py acaso SEED"""
 from me import *
 import random,struct
 N=9
@@ -73,7 +73,7 @@ class J:
                     if s.n and i in(4,8): cheia(m,s.dif,(a,i))
                 s.t(x(f1),y,0); m.call(0x10074); per(m); m.t+=700; c.wr(0x20008ca4,m.t); per(m); m.call(0x10074)
         elif q=='volta': s.tp(84,40)
-        elif q=='saida':                                          # SAVE, voltar, e a edicao de novo
+        elif q=='saida':                                          # SAVE, go back, and EDIT again
             s.tp(715,40); s.tr.append(('no save',c.rd(ST))); s.tp(84,40)
             for _ in range(3): per(m); m.call(0x10074)
             s.tr.append(('voltou',c.rd(ST),c.rd(0x20005442,1)))

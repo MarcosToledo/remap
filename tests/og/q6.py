@@ -1,5 +1,5 @@
-"""tela de tocar ao acaso. A: V3 e V4 com os controles fechados andam igual. B: com eles abertos, footswitch age igual a fechado,
-so os tres parametros mudam pelo dedo, e pintura por partes = inteira"""
+"""Random actions on the play screen. A: V3 and V4 with the controls closed advance equally. B: with them open, the footswitch acts as
+when closed, only the three parameters change with the finger, and painting by parts matches a full paint."""
 from q1 import *
 import random,time
 from PIL import ImageChops
@@ -13,7 +13,7 @@ def pinta(m,k):
     a=m.img(); m.call(0x3298c,m.c.rd(0x800a4a84)); m.call(0x10074); z=ImageChops.difference(a,m.img()).getbbox()
     if z: E.append((k,z)); a.save('/tmp/qa.png'); m.img().save('/tmp/qb.png')
 E=[]; n=0; t0=time.time(); dif=0
-if modo=='teclas':                                         # quais teclas fazem algo
+if modo=='teclas':                                         # Which keys do something
     for i in [e<<4|k for e in (1,2,3,4) for k in range(4)]:
         m=Q(); a=mem(m); 
         try: tecla(m,i,1); ps(m,1); tecla(m,i,0); ps(m,3)

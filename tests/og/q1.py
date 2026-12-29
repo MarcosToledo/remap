@@ -1,4 +1,4 @@
-# controles rapidos: abre segurando o nome, arrasta, toca, CLOSE, CHOOSE
+# Quick controls: opens by holding the name, drags, taps, CLOSE, CHOOSE
 from adj import *
 P='../out/OG4.bin'
 def Q(P=P,**k):

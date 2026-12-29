@@ -1,5 +1,5 @@
 from c3 import *
-# ajuste: aviso de sobrecarga, pintura por partes, regua, SAVE igual ao da V1, saida pelo meio da lista
+# Effect screen: overload warning, painting by parts, ruler, SAVE same as V1, leaving from the middle of the list
 def ab(P):
     m=novo(P); tap(m,400,290); tap(m,320,420); passo(m,5); return m
 m=ab(OG); c=m.c; R=random.Random(5)
@@ -15,5 +15,5 @@ for P in ('../out/OG1.bin',OG):
     for x in (100,140,180): touch(m,x,420,1); passo(m)
     touch(m,180,420,0); passo(m,2); tap(m,705,40); passo(m,2); tap(m,705,40); passo(m,3); G.append(W)
 print('registros gravados iguais aos da V1',G[0]==G[1],len(G[0]))
-# SAVE e BACK voltando: a tela nasce de novo limpa
+# SAVE and BACK on return: the screen is created clean again
 m=ab(OG); tap(m,500,170); passo(m,2); m.call(0xc258,2,2); passo(m,3); print('botao com a lista aberta',st(m),params(m)[:2])

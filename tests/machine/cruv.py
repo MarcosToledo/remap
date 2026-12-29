@@ -1,4 +1,4 @@
-"""tela do volume: toques crus ao acaso; pintura por partes = inteira; nada alem de volume e tempo muda; SAVE e volta"""
+"""Level screen: random raw taps. Painting by parts matches a full paint, only level and tempo change, SAVE and back work."""
 from ajt import *
 R=random.Random(int(sys.argv[1])); signal.alarm(110); m=nova(B); c=m.c; c.stubs[0xd680]=lambda c:None; tp_=[0]
 c.stubs[0x28ab8]=lambda c:(c.wr(0x20008bf2,c.r[0],4),c.r.__setitem__(0,0)); c.stubs[0x1f04c]=lambda c:tp_.__setitem__(0,tp_[0]+1)

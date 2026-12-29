@@ -1,4 +1,4 @@
-"""Telas novas da RemapOGV4:  python3 telas_v4.py SAIDA.png"""
+"""New screens of RemapOGV4:  python3 telas_v4.py OUT.png"""
 from q1 import *
 def lv(m): m.c.wr(0x800af4bc,158,2); return m
 m=lv(Q()); ims=[rest(m)]; abre_q(m); lv(m); m.c.wr(0x800aed83,0,1); m.call(0x3298c,m.c.rd(0x800a4a84)); m.call(0x10074); ims.append(rest(m))

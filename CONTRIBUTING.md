@@ -14,7 +14,9 @@ You can write in English or Portuguese.
 4. Keep the crash report screen.
 5. Do not use code from another mod unless its licence allows it, and credit it.
 6. Say in the pull request whether you tested on a pedal or only in the emulator.
-7. Contributions are shared under the same non-commercial licence.
+7. Write comments in English: capital first letter, no final period on a single phrase, and say why rather than what.
+   Section headers look like `/* ---- Effect screen ---- */`.
+8. Contributions are shared under the same non-commercial licence.
 
 ## Checking a change
 

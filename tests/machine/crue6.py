@@ -1,4 +1,4 @@
-"""toques e arrastos crus na edicao da V6: nada trava, e a tela sempre bate com a pintura inteira"""
+"""Random raw taps and drags in EDIT: nothing hangs, and the screen always matches a full paint."""
 import me6; from me6 import *
 import random
 R=random.Random(int(sys.argv[1])); signal.alarm(80); m=nova(B); c=m.c; c.stubs[0xd680]=lambda c:None; c.wr(0x20008c46,0,2); cena(m,tg=T,vol=0); screen(m,2); per(m); m.call(0x10074); dif=[]; n=0

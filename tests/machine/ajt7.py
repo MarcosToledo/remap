@@ -1,4 +1,4 @@
-"""V6. Ajuste: ajt.py com os toques da tela nova."""
+"""Effect screen: ajt.py with the taps of the new screen."""
 import json, me7; from me7 import *
 import ajt
 src=open('ajt.py').read()

@@ -1,4 +1,4 @@
-"""toques e arrastos crus ao acaso na tela de ajuste e na lista de modelos da nova: nada trava, e a tela sempre bate com a pintura inteira"""
+"""Random raw taps and drags on the effect screen and model list: nothing hangs, and the screen always matches a full paint."""
 import sys; _v=sys.argv; sys.argv=['x','nada']
 import me6
 src=open('ajt6.py').read().split('exec(compile')[0]; exec(src); src=src and globals()['src']

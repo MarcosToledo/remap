@@ -1,4 +1,4 @@
-"""Mesma sequencia de toques nas duas versoes: o estado tem de andar igual."""
+"""Same sequence of taps on both builds: the state must advance equally."""
 import sys
 from v import *
 from unicorn import UC_HOOK_CODE
@@ -23,11 +23,11 @@ def roda(P):
                 except Exception as e: tr.append(repr(e)); break
             o[(lay,k)]=(tr,cham,m.img())
     if LAY==0 or PARTE: return o
-    # trava
+    # Lock
     m=nova(P); cena(m,lock=1,tg=T); tr=[]
     for x,y in ((60,160),(570,40),(145,285),(715,40)): touch(m,x,y,1); tr.append(est(m)); touch(m,x,y,0); tk(m); tr.append(est(m))
     touch(m,715,40,1); m.t+=900; m.c.wr(0x20008ca4,m.t); touch(m,715,40,0); tk(m); tr.append(est(m)); o['trava']=(tr,[],m.img())
-    # escorrega o dedo para fora
+    # Slides the finger off the key
     m=nova(P); cena(m,tg=T); touch(m,570,40,1); tk(m); a=m.img(); touch(m,570,200,1); tk(m); o['solta']=([est(m)],[],m.img()); 
     n=[0]; h=m.c.u.hook_add(UC_HOOK_CODE,lambda *_:n.__setitem__(0,n[0]+1)); m.c.u.ctl_flush_tb(); m.call(0x3298c,m.c.rd(0x200053a0)); n[0]=0; m.call(0x10074); print(P[-8:],'instrucoes para desenhar a tela',n[0]); 
     return o

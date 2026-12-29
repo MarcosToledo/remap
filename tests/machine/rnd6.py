@@ -1,4 +1,4 @@
-"""toques ao acaso na edicao: as duas versoes andam juntas"""
+"""Random taps in EDIT: both builds advance together."""
 import me6; from me6 import *
 import random
 R=random.Random(int(sys.argv[1])); ev=[]

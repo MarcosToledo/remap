@@ -1,11 +1,11 @@
-/* Remap OG V4. Por cima da v0.9.6:
-   1. a fonte Jost, suavizada, no lugar da Exo 2 em todas as telas (letras sem acento; o resto continua com a original);
-   2. a tela de ajuste do efeito, redesenhada em volta dos controles da Hotone, que continuam fazendo o trabalho;
-   3. (V2) o que a Remap Machine tinha a mais: volume do preset e tempo, som do IN ao OUT na EDIT, cadeia tocavel no ajuste
-      e lista de modelos em paginas. As rotinas originais usadas aqui foram achadas no trabalho da Machine;
-   4. (V3) dourado so no que um footswitch ligou: o que esta ligado sem depender dele fica claro, e o que se toca fica cinza,
-      com risco embaixo; branco e o que esta debaixo do dedo. Tocar no BPM da tela de tocar marca o tempo;
-   5. (V4) segurar o nome do preset abre os tres controles rapidos do Quick Access Para na metade de baixo da tela de tocar. */
+/* Remap OG V4. Changes on top of v0.9.6:
+   1. The Jost typeface, smoothed, replaces Exo 2 on every screen (unaccented letters only; the rest keeps the original font).
+   2. The effect screen is redrawn around Hotone's controls, which still do the work.
+   3. (V2) What Remap Machine had and OG did not: preset level and tempo, sound path from IN to OUT in EDIT, tappable chain in
+      the effect screen, and the model list in pages. The original routines used here were found while working on Machine.
+   4. (V3) Gold only on what a footswitch turned on. What is on without a footswitch is light, and what can be tapped is grey
+      with a line underneath. White is whatever is under the finger. Tapping BPM on the play screen taps the tempo.
+   5. (V4) Holding the preset name opens the three Quick Access Para controls on the lower half of the play screen. */
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
 #include "letras.h"
 
@@ -37,24 +37,24 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 #define is_down       FW(int (*)(u32), 0x4636)
 #define volume_str    FW(void (*)(char *), 0x800aef72)
 #define set_level     FW(void (*)(u32), 0x28984)
-#define set_tempo     FW(void (*)(u32), 0x28ab8)                                         /* ms entre batidas */
+#define set_tempo     FW(void (*)(u32), 0x28ab8)                                         /* ms between beats */
 #define tap_tempo     FW(void (*)(void), 0x1f04c)
 #define edit_original FW(void (*)(struct msg *), 0x42be8)
 #define adjust_original FW(void (*)(struct msg *), 0x4779c)
-#define icon          FW(void (*)(const void *, int, int, int, int, u32), 0x800a574a)     /* dados, largura, altura, x, y, cor */
+#define icon          FW(void (*)(const void *, int, int, int, int, u32), 0x800a574a)     /* Data, width, height, x, y, colour */
 
-#define EDIT(n)   B8(0x20005440u + (n))      /* [2] pagina: 1 = ajuste; [6] bloco; [13] pagina dos parametros */
+#define EDIT(n)   B8(0x20005440u + (n))      /* [2] page: 1 = effect screen; [6] block; [13] parameter page */
 #define DIALOG    B32(0x20005480)
 #define EDIT_DIALOG B32(0x2000547c)
-#define FS_CARD   B32(0x800affc4)            /* janela dos cartoes FS1 e FS2 */
-#define LEVEL     B16(0x200089f4)            /* volume do preset, 0 a 255 */
+#define FS_CARD   B32(0x800affc4)            /* Window of the FS1 and FS2 cards */
+#define LEVEL     B16(0x200089f4)            /* Preset level, 0 to 255 */
 #define TEMPO_MS  B16(0x20008bf2)
-#define PLACE(b)  B16(0x200089f6u + 2 * (b)) /* lugar do bloco na ordem do som */
+#define PLACE(b)  B16(0x200089f6u + 2 * (b)) /* Position of the block in the sound order */
 #define MODELS(b) B16(0x20005514u + 2 * (b))
 #define MODEL(b)  B16(0x20008a0eu + 2 * (b))
 #define ON(b)     B8(0x20008b8eu + (b))
-#define TARGETS(b) B16(0x20008bdau + 2 * (b)) /* bit 0 = FS1, bit 1 = FS2 */
-#define FS_LAYER(i) B32(0x2000a0bcu + 4 * (i)) /* 0 = o footswitch troca de preset */
+#define TARGETS(b) B16(0x20008bdau + 2 * (b)) /* Bit 0 = FS1, bit 1 = FS2 */
+#define FS_LAYER(i) B32(0x2000a0bcu + 4 * (i)) /* 0 = the footswitch changes presets */
 
 #define F100 0x801da0b0u
 #define F80  0x80191ab8u
@@ -65,14 +65,14 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 #define F20  0x80428c6cu
 #define BGR(c) (((c) & 0xff) << 16 | ((c) & 0xff00) | (c) >> 16)
 #define GOLD  0xEFBE73
-#define WHITE 0xFFFFFF                      /* debaixo do dedo */
+#define WHITE 0xFFFFFF                      /* Under the finger */
 #define GREY  0x84867B
 #define DIM   0x55564E
 #define INK   0xC6C7B7
 #define LINE  0x5A5D52
 
-/* ------------------------------------------------------------ letras ---- */
-#define GC B32(0x200083e8)                   /* contexto do emWin; +0x1c = fonte em uso */
+/* ---- Letters ---- */
+#define GC B32(0x200083e8)                   /* emWin context; +0x1c = current font */
 static u32 smooth(u32 c, u32 font)
 {
     static const u32 pair[][3] = JOST_PARES;
@@ -94,16 +94,16 @@ int letter_width(u32 c, int *w)
     return r;
 }
 
-/* ------------------------------------------------------- tela de ajuste ---- */
+/* ---- Effect screen ---- */
 struct msg { int id; u32 win, src; void *data; };
 struct touch { int x, y; u8 pressed; };
 enum { PAINT = 0x0f, TOUCH = 0x240, INIT = 0x1d, NOTIFY = 0x26 };
 static const char names[9][4] = {"FX1", "FX2", "AMP", "NR", "CAB", "EQ", "FX3", "DLY", "RVB"};
-static const u16 ids[] = {0x801, 0x803, 0x804, 0x805, 0x806, 0x807, 0x821, 0x822, 0x823, 0x802, 0x811, 0};      /* 0x831, a lista da Hotone, fica escondida e guarda a escolha */
-static u32 seen_dialog, drawn, old;          /* old: rotina original do dialogo de ajuste */
+static const u16 ids[] = {0x801, 0x803, 0x804, 0x805, 0x806, 0x807, 0x821, 0x822, 0x823, 0x802, 0x811, 0};      /* 0x831, Hotone's list, stays hidden and holds the selection */
+static u32 seen_dialog, drawn, old;          /* old: original routine of the effect dialog */
 static u32 drawn_slider[3];
-static u8 list_open, close_in, list_page, zone, hot;   /* zone: onde o dedo desceu; hot: o que esta aceso debaixo dele */
-static u8 fresh;                             /* o dedo que abriu a tela ainda nao soltou */
+static u8 list_open, close_in, list_page, zone, hot;   /* zone: where the finger went down; hot: what is lit under it */
+static u8 fresh;                             /* The finger that opened the screen has not lifted yet */
 
 static void rect(u32 c, int x0, int y0, int x1, int y1) { gui_color(BGR(c)); fill_rect(x0, y0, x1, y1); }
 static void put(const char *s, int x0, int y0, int x1, int y1, u32 font, u32 c, int align)
@@ -111,7 +111,7 @@ static void put(const char *s, int x0, int y0, int x1, int y1, u32 font, u32 c, 
     s16 r[4] = {(s16)x0, (s16)y0, (s16)x1, (s16)y1};
     gui_color(BGR(c)); gui_font(font); gui_text_mode(2); gui_text_in(s, r, align);
 }
-/* o bloco responde a um footswitch agora? (a mesma conta que a tela de tocar faz) */
+/* Does the block answer to a footswitch right now? (same rule as the play screen) */
 static int on_foot(u32 b)
 {
     u32 t = TARGETS(b); return (FS_LAYER(0) && (t & 1)) || (FS_LAYER(1) && (t & 2) && FW(int (*)(void), 0x800a264c)() == 2);
@@ -120,7 +120,7 @@ static u32 lamp(u32 b) { return !ON(b) ? GREY : on_foot(b) ? GOLD : INK; }
 static u8 *record(u32 w) { u8 *p = wm_object(w), *q = p; wm_unlock(&q); return p; }
 static void number(char *to, u32 n) { if (n > 9) *to++ = (char)('0' + n / 10); *to++ = (char)('0' + n % 10); *to = 0; }
 
-/* seta fina: dir -1 aponta para a esquerda */
+/* Thin arrow: dir -1 points left */
 static void chevron(int cx, int cy, int half, int dir, u32 c)
 {
     gui_color(BGR(c));
@@ -129,7 +129,7 @@ static void chevron(int cx, int cy, int half, int dir, u32 c)
         fill_rect(x - 1, cy + i, x + 1, cy + i);
     }
 }
-/* dir -1 aponta para cima */
+/* dir -1 points up */
 static void chevron_up(int cx, int cy, int half, int dir, u32 c)
 {
     gui_color(BGR(c));
@@ -145,7 +145,7 @@ static void ruler(int x, int y, int w, int v, int span)
     rect(DIM, x, y, x + w, y + 1);
     if (at) rect(INK, x, y - 4, x + at, y + 4);
 }
-static const char *text_of(u32 w, u32 at)     /* texto guardado num controle da Hotone */
+static const char *text_of(u32 w, u32 at)     /* Text stored in a Hotone control */
 {
     u32 h = w ? *(u32 *)(record(w) + at) : 0; return h ? (const char *)record(h) : "";
 }
@@ -157,13 +157,13 @@ static void paint_slider(u8 *o, u32 k)
     u32 b = EDIT(6), md = MODEL(b), n = EDIT(13) * 3u + k;
     rect(0, 0, 0, 220, 170);
     if (b > 8 || n >= (param_count(b, md) & 0xff)) return;
-    char t[24]; const char *s = param_name(b, md, n); u32 i = 0;  /* em maiusculas, menos 400Hz */
+    char t[24]; const char *s = param_name(b, md, n); u32 i = 0;  /* In capitals, except 400Hz */
     for (; s && s[i] && i < 23; i++) t[i] = (s[0] > '9' && s[i] >= 'a' && s[i] <= 'z') ? (char)(s[i] - 32) : s[i];
     t[i] = 0;
     gui_font(F34); put(t, 0, 0, 215, 36, text_width(t) > 212 ? F30 : F34, GREY, 12);
     int v = *(int *)(o + 0x34), lo = *(int *)(o + 0x44), hi = *(int *)(o + 0x48);
     s = param_text(b, md, n, (u32)v);
-    u32 cut = 0;                                                              /* numero grande, unidade pequena */
+    u32 cut = 0;                                                              /* Large number, small unit */
     for (i = 0; s && s[i] && i < 23; i++) t[i] = s[i];
     t[i] = 0;
     while (t[cut] == '-' || t[cut] == '+' || t[cut] == '.' || t[cut] == '/' || (t[cut] >= '0' && t[cut] <= '9')) cut++;
@@ -182,12 +182,12 @@ static void paint_slider(u8 *o, u32 k)
     ruler(0, 143, 206, v - lo, hi > lo ? hi - lo : 1);
 }
 
-/* o que o dedo pode tocar no fundo da tela de ajuste */
+/* What the finger can touch on the background of the effect screen */
 enum { Z_NONE, Z_PREV, Z_NAME, Z_NEXT, Z_UP, Z_DOWN, Z_CHAIN = 10, Z_TILE = 20, Z_OTHER = 99 };
 #define PER_PAGE 12
 static u32 list_pages(u32 b) { return (MODELS(b) + PER_PAGE - 1u) / PER_PAGE; }
 
-/* os nove blocos na ordem do som; o que se ajusta agora fica na moldura */
+/* The nine blocks in sound order; the one being edited is framed */
 static void paint_chain(void)
 {
     rect(LINE, 20, 128, 779, 129);
@@ -200,7 +200,7 @@ static void paint_chain(void)
     }
 }
 
-/* todos os modelos do bloco, 12 por vez */
+/* All models of the block, 12 at a time */
 static void paint_list(u32 b)
 {
     char t[24]; u32 k = 0, total = MODELS(b), now = MODEL(b);
@@ -225,7 +225,7 @@ static void paint_list(u32 b)
 
 static void paint_dialog(void)
 {
-    u32 b = EDIT(6); char t[12]; const s16 *dirty = (const s16 *)(record(seen_dialog) + 8);     /* parte pedida: x0 y0 x1 y1 */
+    u32 b = EDIT(6); char t[12]; const s16 *dirty = (const s16 *)(record(seen_dialog) + 8);     /* Requested area: x0 y0 x1 y1 */
     rect(0, 0, 0, 799, 479);
     if (b > 8) return;
     if (list_open) { paint_list(b); return; }
@@ -257,7 +257,7 @@ static void open_list(u32 d, int open)
     invalidate(d);
 }
 
-/* escolhe pelo caminho da Hotone, com as travas e os avisos dela: marca a linha na lista escondida e avisa o dialogo */
+/* Selects through Hotone's own path, with its limits and warnings: marks the row in the hidden list and notifies the dialog */
 static void choose_model(u32 md)
 {
     u32 d = seen_dialog, list = dialog_item(d, 0x831);
@@ -279,7 +279,7 @@ static u8 zone_at(int x, int y)
     if (y < 138 || y >= 264 || x < 190 || MODELS(b) < 2) return 0;
     return x < 290 ? Z_PREV : x < 700 ? Z_NAME : Z_NEXT;
 }
-static void light(u8 z)                       /* acende o que esta debaixo do dedo */
+static void light(u8 z)                       /* Lights what is under the finger */
 {
     if (z == Z_OTHER) z = 0;
     if (z == hot) return;
@@ -303,13 +303,13 @@ static void touch_dialog(const struct touch *t)
 void adjust_window(struct msg *m)
 {
     u8 *o = record(m->win); u32 id = *(u16 *)(o + 0x30);
-    if (m->id == TOUCH && fresh) {                                            /* sem isto, soltar o dedo mexia no valor embaixo dele */
+    if (m->id == TOUCH && fresh) {                                            /* Without this, lifting the finger changed the value under it */
         const struct touch *t = m->data;
         if (!t || !t->pressed) fresh = 0;
         return;
     }
-    /* 0x400 a 0x40b: a Hotone olha a posicao do dedo e manda o ajuste da regua (toque parado ou arrasto) ao dialogo,
-       mesmo que a regua esteja escondida pela lista */
+    /* 0x400 to 0x40b: Hotone checks the finger position and sends the ruler change (tap or drag) to the dialog,
+       even when the list is covering the ruler */
     if (m->win == seen_dialog && m->id >= 0x400 && m->id < 0x40c && (fresh || list_open)) return;
     if (m->win == seen_dialog) {
         if (m->id == PAINT) { paint_dialog(); return; }
@@ -320,7 +320,7 @@ void adjust_window(struct msg *m)
         if (m->id == PAINT) { paint_slider(o, id - 0x821); return; }
         FW(void (*)(struct msg *), 0x1fe61)(m); return;
     }
-    if (id == 0x801 && m->id == TOUCH && list_open) {                         /* BACK com a lista aberta so fecha a lista */
+    if (id == 0x801 && m->id == TOUCH && list_open) {                         /* BACK with the list open only closes the list */
         const struct touch *t = m->data;
         if (t && !t->pressed) close_in = 1;
         return;
@@ -342,7 +342,7 @@ void adjust_window(struct msg *m)
     if (id == 0x811) FW(void (*)(struct msg *), 0x2b1ac)(m); else FW(void (*)(struct msg *), 0x419d)(m);
 }
 
-/* rotina do dialogo de ajuste no lugar da da Hotone: quando a tela nasce, troca o desenho antes da primeira pintura */
+/* Replaces Hotone's effect dialog routine: when the screen is created, swaps the drawing before the first paint */
 void adjust_dialog(struct msg *m)
 {
     adjust_original(m);
@@ -359,9 +359,9 @@ void adjust_dialog(struct msg *m)
     open_list(d, 0);
 }
 
-/* ------------------------------------------------ edicao: volume do preset e tempo ---- */
+/* ---- EDIT: preset level and tempo ---- */
 enum { L_BACK = 1, L_SAVE, L_LESS, L_MORE, L_SLOWER, L_FASTER, L_TAP, L_LEVEL, L_TEMPO };
-static struct { u8 open, want, zone, hot, save; s16 level, bpm; } vol;       /* level e bpm: valor pedido, -1 = nenhum */
+static struct { u8 open, want, zone, hot, save; s16 level, bpm; } vol;       /* level and bpm: requested value, -1 = none */
 static const s16 keys[7][4] = {{20, 166, 0, 79}, {633, 779, 0, 79}, {20, 190, 326, 410}, {210, 380, 326, 410}, {420, 526, 326, 410}, {547, 653, 326, 410}, {674, 780, 326, 410}};
 
 static int level_now(void) { return (LEVEL * 100 + 127) / 255; }
@@ -400,19 +400,19 @@ static u8 level_zone(int x, int y)
     for (int i = 0; i < 7; i++) if (x >= keys[i][0] - 10 && x < keys[i][1] + 10 && y >= keys[i][2] && y <= keys[i][3] + 14) return (u8)(i + 1);
     return y < 110 || y > 315 ? 0 : x < 400 ? L_LEVEL : L_TEMPO;
 }
-/* janela do 10o lugar da EDIT, que a v0.9.6 deixava fora da tela. Fechada, fica transparente sobre o VOL; aberta, cobre tudo. */
+/* Window of the 10th slot in EDIT, which v0.9.6 kept off screen. Closed, it sits transparent over VOL; open, it covers everything. */
 void level_window(struct msg *m)
 {
     if (m->id == PAINT) { if (vol.open) paint_level(m->win); return; }
     if (m->id != TOUCH) { if (m->id != 0x11) FW(void (*)(struct msg *), 0x419d)(m); return; }
     const struct touch *t = m->data;
-    if (!vol.open) {                                                          /* tocar no VOL abre */
+    if (!vol.open) {                                                          /* Tapping VOL opens it */
         if (t && t->pressed == 1) vol.zone = 1; else { if (t && !t->pressed && vol.zone) vol.want = 1; vol.zone = 0; }
         return;
     }
     u8 z = t ? level_zone(t->x, t->y) : 0, was = vol.hot;
     if (t && t->pressed == 1) {
-        if (!vol.zone) { vol.zone = z ? z : Z_OTHER; if (z == L_TAP) tap_tempo(); }          /* TAP conta quando o dedo encosta */
+        if (!vol.zone) { vol.zone = z ? z : Z_OTHER; if (z == L_TAP) tap_tempo(); }          /* TAP counts when the finger touches down */
         if (vol.zone == L_LEVEL || vol.zone == L_TEMPO) {
             int v = t->x - (vol.zone == L_LEVEL ? 20 : 420); v = v < 0 ? 0 : v > 359 ? 359 : v;
             if (vol.zone == L_LEVEL) vol.level = (s16)((v * 100 + 180) / 359); else vol.bpm = (s16)(40 + (v * 210 + 180) / 359);
@@ -429,7 +429,7 @@ void level_window(struct msg *m)
 }
 void edit_dialog(struct msg *m)
 {
-    if (m->id >= 0x400 && m->id < 0x40c && vol.open) return;                  /* gesto nos cartoes, que estao cobertos */
+    if (m->id >= 0x400 && m->id < 0x40c && vol.open) return;                  /* Gesture on the cards, which are covered */
     edit_original(m);
     if (m->id != INIT) return;
     vol.open = vol.want = vol.zone = vol.hot = vol.save = 0;
@@ -454,8 +454,8 @@ static void level_tick(u32 d)
     for (int i = 0; i < 3; i++) if (seen[i] != now[i]) { seen[i] = now[i]; invalidate_rect(w, part[i]); }
 }
 
-/* ---------------------------------------------------- edicao: som do IN ao OUT ---- */
-/* depois do fundo original */
+/* ---- EDIT: sound path from IN to OUT ---- */
+/* Runs after the original background */
 void edit_background(u32 a, u32 b, u32 c, u32 d)
 {
     FW(void (*)(u32, u32, u32, u32), 0x800a57f2)(a, b, c, d);
@@ -464,35 +464,35 @@ void edit_background(u32 a, u32 b, u32 c, u32 d)
     for (int i = 0; i < 4; i++) { chevron(171 + 153 * i, 184, 5, 1, INK); chevron(171 + 153 * i, 324, 5, 1, INK); }
     chevron(17, 324, 5, 1, INK);
     put("OUT", 652, 278, 700, 298, F20, GREY, 12);
-    digits(t, bpm_now()); gui_font(F30); int w = text_width(t);               /* o VOL agora abre uma tela: traco de botao */
+    digits(t, bpm_now()); gui_font(F30); int w = text_width(t);               /* VOL now opens a screen, so it gets a button line */
     put(t, 652, 327, 720, 357, F30, INK, 12); put("BPM", 652 + w + 7, 327, 779, 357, F30, GREY, 12);
     rect(LINE, 632, 354, 779, 356);
 }
-/* cartoes FS1 e FS2: a dica do gesto que soma o bloco ao grupo */
+/* FS1 and FS2 cards: hint for the gesture that adds the block to the group */
 void fs_card(struct msg *m)
 {
     FW(void (*)(struct msg *), 0x800afbe0)(m);
     if (m->id != PAINT) return;
     put("HOLD: ADD", 4, 83, 128, 103, F20, GREY, 14); put("HOLD: ADD", 132, 83, 256, 103, F20, GREY, 14);
 }
-/* arruma os cartoes de baixo a cada volta; com a tela do volume aberta nao ha o que arrumar */
+/* Tidies the lower cards on every pass; nothing to tidy while the level screen is open */
 void edit_cards(u32 d) { if (!vol.open) FW(void (*)(u32), 0x800afa3c)(d); }
 
-/* entra no lugar da rotina periodica da edicao */
+/* Replaces the periodic routine of EDIT */
 u32 edit_tick(void)
 {
     u32 r = old_edit_tick(), d = DIALOG;
     if (get_state() == 2 && !EDIT(2) && EDIT_DIALOG) level_tick(EDIT_DIALOG);
-    if (get_state() == 2 && !EDIT(2) && EDIT_DIALOG) {                         /* tirar ou por o bloco num footswitch muda a cor do botao de ligar */
+    if (get_state() == 2 && !EDIT(2) && EDIT_DIALOG) {                         /* Adding or removing the block from a footswitch changes the colour of the power button */
         static u32 was; u32 is = 0;
         for (u32 b = 0; b < 9; b++) is = is << 2 | (TARGETS(b) & 3);
         u32 w = is != was ? dialog_item(EDIT_DIALOG, 0x80d) : 0; was = is; if (w) invalidate(w);
     }
     if (get_state() != 2 || EDIT(2) != 1 || !d || d != seen_dialog) return r;
-    if (fresh && !B32(0x200131c4)) fresh--;                                   /* ja sem dedo na tela */
+    if (fresh && !B32(0x200131c4)) fresh--;                                   /* No finger on the screen any more */
     if (close_in && !--close_in) open_list(d, 0);
     u32 b = EDIT(6);
-    if (b < 9 && EDIT(13) >= pages(b)) EDIT(13) = 0;                          /* o modelo novo pode ter menos paginas */
+    if (b < 9 && EDIT(13) >= pages(b)) EDIT(13) = 0;                          /* The new model may have fewer pages */
     u32 key = b << 24 | (u32)MODEL(b) << 8 | (u32)EDIT(13) << 1 | (ON(b) != 0);
     if (b > 8) return r;
     for (u32 k = 0; k < 9; k++) key = key * 31 + PLACE(k) * 2u + (ON(k) != 0);
@@ -505,73 +505,73 @@ u32 edit_tick(void)
     return r;
 }
 
-/* ------------------------------------------------------ cores e BPM (V3) ---- */
-/* botao de texto com risco embaixo: parado, letra clara e risco de cinza escuro; tocado, tudo branco */
+/* ---- Colours and BPM (V3) ---- */
+/* Text button with a line underneath: idle, light text and dark grey line; touched, all white */
 void text_button(const char *s, int x0, int x1, int y0, int y1, u32 c)
 {
     int on = c != GREY;
     FW(void (*)(const char *, int, int, u32, u32), 0x800a4d36)(s, (x0 + x1) / 2, (y0 + y1) / 2, F34, on ? c : INK);
     rect(on ? c : LINE, x0, y1 - 9, x1, y1 - 7);
 }
-/* o mesmo nos botoes da Hotone (BACK, SAVE...): entra entre a letra e o risco; r5 = topo do risco, r0 = cor da letra ja virada */
+/* Same for Hotone's buttons (BACK, SAVE...): runs between the text and the line; r5 = top of the line, r0 = text colour, already swapped */
 u32 underline(u32 c) { return c == BGR(INK) ? BGR(LINE) : c; }
 __attribute__((naked)) void button_line(void)
 {
     __asm__("add.w r9, r5, #2\n push {r3, lr}\n bl underline\n movw r1, #0x15e3\n movt r1, #1\n blx r1\n pop {r3, pc}");
 }
-/* itens do MENU: a mesma regra */
+/* MENU items: same rule */
 void menu_text(const char *s, int cx, int cy, u32 font, u32 c) { FW(void (*)(const char *, int, int, u32, u32), 0x800a4d36)(s, cx, cy, font, c == GREY ? INK : c); }
 void menu_line(u32 c) { gui_color(c == BGR(GREY) ? BGR(LINE) : c); }
-/* icone da tela de tocar: [sp, 8] tem um bit por bloco que responde a um footswitch, r6 e o bloco */
+/* Play screen icon: [sp, 8] has one bit per block that answers to a footswitch, r6 is the block */
 __attribute__((naked)) void play_icon(void)
 {
     __asm__("ldr r3, [sp, #8]\n lsrs r3, r6\n lsls r3, r3, #31\n movw r12, #0xc7b7\n movt r12, #0xc6\n"
             "it ne\n ldrne r12, =0xefbe73\n bx lr\n .ltorg");
 }
-__attribute__((naked)) void play_bar(void)                                    /* a barra embaixo dele, com a cor ja virada */
+__attribute__((naked)) void play_bar(void)                                    /* The bar below it, with the colour already swapped */
 {
     __asm__("ldr r0, [sp, #8]\n lsrs r0, r6\n lsls r0, r0, #31\n movw r0, #0xc7c6\n movt r0, #0xb7\n"
             "it ne\n ldrne r0, =0x73beef\n bx lr\n .ltorg");
 }
-/* EDIT: icone, barra e botao de ligar */
+/* EDIT: icon, bar and power button */
 u32 edit_light(u32 b) { return b < 9 ? lamp(b) : INK; }
 u32 edit_light_bgr(u32 b) { return BGR(edit_light(b)); }
 __attribute__((naked)) void edit_icon(void) { __asm__("mov r0, r5\n b.w edit_light"); }
 __attribute__((naked)) void edit_bar(void) { __asm__("mov r0, r5\n b.w edit_light_bgr"); }
-u32 power_light(u32 state) { return state == '1' ? edit_light(FW(u32 (*)(void), 0x800af788)()) : GREY; }   /* 0x800af788 = bloco na moldura */
+u32 power_light(u32 state) { return state == '1' ? edit_light(FW(u32 (*)(void), 0x800af788)()) : GREY; }   /* 0x800af788 = framed block */
 __attribute__((naked)) void edit_power(void) { __asm__("push {r1, r2, r3, lr}\n mov r0, r5\n bl power_light\n pop {r1, r2, r3, pc}"); }
 
-/* BPM da tela de tocar: risco de botao, branco enquanto o dedo esta nele */
+/* BPM on the play screen: button line, white while the finger is on it */
 void bpm_line(void) { int on = B8(0x800aed84) && B8(0x800aed85) == 10; rect(on ? WHITE : LINE, 637, 120, 779, 122); }
 __attribute__((naked)) void bpm_label(void)
 {
     __asm__("push {r0, r1, r2, r3, r4, lr}\n bl bpm_line\n pop {r0, r1, r2, r3, r4, lr}\n ldr.w r12, =0x800a4cd1\n bx r12\n .ltorg");
 }
-/* onde o dedo caiu (r1 = y, r2 = x): o BPM passa a ser a zona 10, que a v0.9.6 ja usa no TAP TEMPO do menu */
+/* Where the finger landed (r1 = y, r2 = x): BPM becomes zone 10, which v0.9.6 already uses for TAP TEMPO in the menu */
 __attribute__((naked)) void bpm_zone(void)
 {
     __asm__("sub.w r0, r1, #86\n cmp r0, #44\n bhs 1f\n cmp.w r2, #620\n blt 1f\n movs r0, #10\n ldr.w r12, =0x800ae9bb\n bx r12\n"
             "1: ldr.w r12, =0x800aea45\n bx r12\n .ltorg");
 }
 
-/* ------------------------------------------------------ controles rapidos (V4) ---- */
+/* ---- Quick controls (V4) ---- */
 #define PLAY_WIN  B32(0x800a4a84)
 #define FINGER    B8(0x800aed84)
 #define ZONE      B8(0x800aed85)
 #define PRESSED_AT B32(0x800aed88)
 #define NOW       B32(0x20008ca4)            /* ms */
-#define PLAY_MODE B8(0x800aed80)             /* 0 = tocar, 1 = menu, 2 = presets */
+#define PLAY_MODE B8(0x800aed80)             /* 0 = play, 1 = menu, 2 = presets */
 #define LOCKED    B8(0x800aed81)
-#define GO_TO     B8(0x800aed8c)             /* a tela de tocar abre a tela com este numero */
+#define GO_TO     B8(0x800aed8c)             /* The play screen opens the screen with this number */
 #define EXP_DIALOG B32(0x20005b68)
 #define exp_original FW(void (*)(struct msg *), 0x45024)
-#define QUICK(i, k) B16(0x20008bf6u + 6 * (k) + 2 * (i))   /* k: 0 bloco, 1 modelo, 2 parametro */
+#define QUICK(i, k) B16(0x20008bf6u + 6 * (k) + 2 * (i))   /* k: 0 block, 1 model, 2 parameter */
 #define param_low  FW(int (*)(u32, u32, u32), 0x141d0)
 #define param_high FW(int (*)(u32, u32, u32), 0x14300)
 #define param_get  FW(void (*)(u32, u32, u32, u16 *), 0x14110)
-#define param_set  FW(void (*)(u32, u32, u32, u32), 0x2871c)     /* a mesma que a tela de ajuste da Hotone usa */
+#define param_set  FW(void (*)(u32, u32, u32, u32), 0x2871c)     /* Same routine Hotone's effect screen uses */
 enum { HOLD_MS = 600, Q_TOP = 212, Q_CLOSE = 4, Q_CHOOSE = 5, Q_NONE = 9, Q_LEVEL = 0xc, Q_TEMPO = 0xd };
-struct quick { u32 block, model, par; int val, lo, hi; };        /* hi <= lo: nada configurado */
+struct quick { u32 block, model, par; int val, lo, hi; };        /* hi <= lo: nothing assigned */
 static struct { u8 open, finger, zone, hot, drag, go; s16 x0; int want[3]; } q;
 static u8 exp_page;
 
@@ -602,7 +602,7 @@ static void quick_paint(int i)
     if (r.hi <= r.lo) { rect(DIM, x, 372, x + 239, 373); return; }
     if (r.block < 9) { s = param_text(r.block, r.model, r.par, (u32)r.val); for (k = 0; s && s[k] && k < sizeof t - 1; k++) t[k] = s[k]; t[k] = 0; }
     else digits(t, r.val);
-    unit[0] = 0; k = 0;                                                       /* numero grande, unidade pequena */
+    unit[0] = 0; k = 0;                                                       /* Large number, small unit */
     while (t[k] == '-' || t[k] == '+' || t[k] == '.' || t[k] == '/' || (t[k] >= '0' && t[k] <= '9')) k++;
     if (k && t[k]) { u32 j = k; while (t[j] == ' ') j++; while (t[j] && n < sizeof unit - 1) unit[n++] = t[j++]; unit[n] = 0; t[k] = 0; }
     if (r.block == Q_TEMPO) { unit[0] = 'B'; unit[1] = 'P'; unit[2] = 'M'; unit[3] = 0; }
@@ -613,7 +613,7 @@ static void quick_paint(int i)
     if (u) put(unit, x + w + 8, 248 + low[z], x + 250, 282 + low[z], F34, GREY, 12);
     ruler(x, 372, 240, r.val - r.lo, r.hi - r.lo);
 }
-/* depois da tela de tocar original */
+/* Runs after the original play screen */
 void play_paint(void)
 {
     FW(void (*)(void), 0x800adffe)();
@@ -661,23 +661,23 @@ void play_touch(const struct touch *t)
     if (z != q.zone) return;
     if (z == Q_CLOSE) { q.open = 0; invalidate(PLAY_WIN); }
     else if (z == Q_CHOOSE) q.go = 1;
-    else if (i < 3 && !q.drag) {                                              /* toque parado: metade esquerda -1, direita +1, como no ajuste */
+    else if (i < 3 && !q.drag) {                                              /* Tap: left half -1, right half +1, as in the effect screen */
         struct quick r = quick_read(i); if (r.hi <= r.lo) return;
         int v = r.hi - r.lo == 1 ? r.lo + r.hi - r.val : r.val + (t->x < quick_x(i) + 120 ? -1 : 1);
         if (v >= r.lo && v <= r.hi) q.want[i] = v + 1;
     }
 }
-/* a cada volta, na tela de tocar */
+/* Runs on every pass while on the play screen */
 void play_tick(void)
 {
     static u32 seen[3];
     FW(void (*)(void), 0x800aec1e)();
     if (!PLAY_WIN) return;
-    if (FINGER && ZONE == 7 && !PLAY_MODE && !LOCKED && NOW - PRESSED_AT >= HOLD_MS) {     /* segurou o nome; zona 0: soltar nao faz mais nada */
+    if (FINGER && ZONE == 7 && !PLAY_MODE && !LOCKED && NOW - PRESSED_AT >= HOLD_MS) {     /* The name was held; zone 0: lifting the finger does nothing more */
         ZONE = 0; q.open ^= 1; q.finger = q.hot = 0; invalidate(PLAY_WIN);
     }
     if (!quick_shown()) { for (int i = 0; i < 3; i++) q.want[i] = 0; q.go = 0; return; }
-    if (q.go) { q.go = 0; exp_page = 1; GO_TO = B8(0x800aee2d); return; }     /* o mesmo caminho do EXP PEDAL do menu */
+    if (q.go) { q.go = 0; exp_page = 1; GO_TO = B8(0x800aee2d); return; }     /* Same path as EXP PEDAL in the menu */
     for (int i = 0; i < 3; i++) {
         struct quick r = quick_read(i);
         if (q.want[i]) {
@@ -693,14 +693,14 @@ void play_tick(void)
         if (key != seen[i]) { seen[i] = key; redraw(PLAY_WIN, quick_x(i), Q_TOP, quick_x(i) + 255, 390); }
     }
 }
-/* EXP PEDAL aberta pelo CHOOSE: ja entra em Quick Access Para */
+/* EXP PEDAL opened by CHOOSE: goes straight to Quick Access Para */
 u32 exp_tick(void)
 {
     u32 r = FW(u32 (*)(void), 0x57b4)();
     if (exp_page && get_state() == 7 && EXP_DIALOG) {
         u32 d = EXP_DIALOG, list = dialog_item(d, 0x830); exp_page = 0;
         if (list) {
-            *(s16 *)(record(list) + 0x90) = 1; invalidate(list); B8(0x20005b54) = 1;       /* o toque tambem levanta este aviso */
+            *(s16 *)(record(list) + 0x90) = 1; invalidate(list); B8(0x20005b54) = 1;       /* A tap also raises this flag */
             struct msg m = {NOTIFY, d, list, (void *)2}; exp_original(&m);
         }
     }

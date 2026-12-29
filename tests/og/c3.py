@@ -1,4 +1,4 @@
-"""EDIT: os mesmos toques ao acaso na V1 e na V2 (fora do VOL) tem de dar o mesmo resultado; e pintura por partes = tela inteira"""
+"""EDIT: the same random taps on two builds (outside VOL) must give the same result, and painting by parts must match a full paint."""
 from adj import *
 import random,time
 def passo(m,n=1):

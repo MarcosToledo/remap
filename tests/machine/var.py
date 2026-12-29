@@ -1,4 +1,4 @@
-"""edicao com valores, modelos longos, FS nos dois e ordem trocada"""
+"""EDIT with values, long models, blocks on both footswitches and a changed order."""
 from me import *
 L=[]
 def abre(sel=0,mod={},**k):
@@ -9,7 +9,7 @@ def abre(sel=0,mod={},**k):
     for _ in range(8): m.t+=40; c.wr(0x20008ca4,m.t); per(m); m.call(0x10074)
     L.append(m.img().crop((0,0,800,480)))
 abre(7,tg={6:1,7:2},on=(0,1,2,3,4,5,7)); abre(8,tg={0:3,7:3,8:3},on=(8,),ordem=(8,7,6,5,4,3,2,1,0)); abre(4,on=(4,),mod={4:1}); abre(5,on=(5,))
-# nome mais comprido de cada bloco
+# Longest name of each block
 m=nova(B); c=m.c; lon={}
 for n in range(9):
     b=(0,-1)

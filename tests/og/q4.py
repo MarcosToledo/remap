@@ -1,4 +1,4 @@
-# casos: volume, tempo, vazio, liga/desliga, textos, unidade; travada; menu por cima
+# Cases: level, tempo, empty, on/off, texts, unit; locked; menu on top
 from q1 import *
 ims=[]
 def cfg(m,L):

@@ -1,11 +1,11 @@
-"""toques ao acaso na edicao: as duas versoes andam juntas"""
+"""Random taps in EDIT: both builds advance together."""
 from me import *
 import random
 R=random.Random(int(sys.argv[1])); ev=[]
 for _ in range(45):
     x,y=R.choice([(R.randint(0,799),R.randint(90,479)),bl(R.randint(0,8)),(590,420),(720,420),(70,420)]); k=R.choice(['toca','toca','leva','segura'])
-    if 140<=x<=512 and y>=362: x=70     # nao abre o ajuste
-    if x>=600 and 200<=y<=350: x=560    # nao abre a tela do volume
+    if 140<=x<=512 and y>=362: x=70     # Does not open the effect screen
+    if x>=600 and 200<=y<=350: x=560    # Does not open the level screen
     ev.append((k,x,y,R.randint(20,780),R.randint(95,460)))
 def roda(P):
     m=nova(P); c=m.c; c.stubs[0xd680]=lambda c:None; cena(m,tg=T); screen(m,2); o=[]

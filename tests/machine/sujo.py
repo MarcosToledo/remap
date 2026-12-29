@@ -1,4 +1,4 @@
-"""Tela de tocar: depois de cada mudanca, o que ficou na tela tem de ser igual a redesenhar tudo."""
+"""Play screen: after every change, what is left on screen must match a full redraw."""
 from v import *
 P=sys.argv[1]
 def limpo(m):

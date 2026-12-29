@@ -1,4 +1,4 @@
-"""o registro gravado muda so nos bytes do volume e do tempo?"""
+"""Does the saved record change only in the level and tempo bytes?"""
 from me import *
 def f(P,x1,x2,v0=0,t0=400):
     m=nova(P); c=m.c; g=[]; c.stubs[0xd680]=lambda c:g.append((c.r[1],bytes(c.u.mem_read(c.r[0],c.r[2]))))

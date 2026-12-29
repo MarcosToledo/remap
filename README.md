@@ -69,7 +69,8 @@ The results go to `work/`, and the script says whether they are identical to the
 | `history/` | v0.1, as a diff on top of HSM Studio |
 
 The source written between v0.1 and v0.9.6 was lost. That part exists only as a patch, in `patches/base-v0.9.6.remap`.
-Both editions are built on top of it. Code comments are in Portuguese.
+Both editions are built on top of it. Comments are in English; some file and function names are still in Portuguese
+(`montador` = builder, `montar` = build, `pecas` = pieces).
 
 ## Taking part
 

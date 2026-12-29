@@ -1,4 +1,4 @@
-"""Fotos da V6: python3 f6.py  -> ../out/f6.png"""
+"""Screenshots of V6:  python3 f6.py  -> ../out/f6.png"""
 import sys
 from me import *
 B='/root/work/out/M6.bin'; m=nova(B); c=m.c; c.stubs[0xd680]=lambda c:None; ims=[]
