@@ -1,0 +1,9 @@
+{
+  "description": "O firmware Remap da Ampero Mini, rodando ao lado do seu código.",
+  "open": "Abrir a pedaleira",
+  "build": "Compilar",
+  "test": "Testar",
+  "bin": "Gerar .bin",
+  "setup": "Preparar este computador",
+  "python": "Python a usar. Vazio: o da pasta .venv, criada na preparação, ou python3."
+}

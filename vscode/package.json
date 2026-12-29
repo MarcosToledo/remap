@@ -1,0 +1,33 @@
+{
+  "name": "remap-studio",
+  "displayName": "Remap Studio",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "marcostoledo",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": { "type": "git", "url": "https://github.com/MarcosToledo/remap.git", "directory": "vscode" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "extensionKind": ["workspace"],
+  "activationEvents": ["workspaceContains:studio/studio.py"],
+  "main": "./out/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      { "command": "remap.open", "title": "%open%", "category": "Remap" },
+      { "command": "remap.build", "title": "%build%", "category": "Remap" },
+      { "command": "remap.test", "title": "%test%", "category": "Remap" },
+      { "command": "remap.bin", "title": "%bin%", "category": "Remap" },
+      { "command": "remap.setup", "title": "%setup%", "category": "Remap" }
+    ],
+    "configuration": {
+      "title": "Remap Studio",
+      "properties": {
+        "remap.python": { "type": "string", "default": "", "scope": "machine", "description": "%python%" }
+      }
+    }
+  },
+  "scripts": { "build": "tsc -p .", "package": "cp ../LICENSE LICENSE && tsc -p . && vsce package --no-dependencies -o remap-studio.vsix" },
+  "devDependencies": { "@types/node": "^22", "@types/vscode": "~1.90.0", "@vscode/vsce": "^3", "typescript": "^5" }
+}

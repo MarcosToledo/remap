@@ -1,0 +1,9 @@
+{
+  "description": "The Remap firmware for the Ampero Mini, running beside your code.",
+  "open": "Open the pedal",
+  "build": "Build",
+  "test": "Test",
+  "bin": "Make .bin",
+  "setup": "Set up this computer",
+  "python": "Python to use. Empty: the one in .venv, made by the setup, or python3."
+}

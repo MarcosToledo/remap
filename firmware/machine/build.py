@@ -1,6 +1,6 @@
 """Builds RemapMachineV8.bin from the v0.9.6 .bin:  python3 build.py OUT.bin
 Writes nothing to the pedal."""
-import os, struct, sys
+import os, re, struct, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.environ.get('PATCHER', os.path.dirname(HERE))]
@@ -13,6 +13,10 @@ SPARE, SPARE_END = 0x80288BD0, 0x802D54F0
 SPARE_SHA = '5eba120b90437caa9ecbf514fa6cdfb236755ca7167e8630912ba01a1a6fcffe'
 METHODS = 0x80427234                   # v0.9.6 routines for 16-bit pictures in runs of equal colour
 SCREEN, EPILOGUE = 0x800AE0A0, 0x800AE920
+
+
+T = {n: int(v) for n, v in re.findall(r'^#define (BPM_[XY])\s+(\d+)\b', open(os.path.join(HERE, 'play_screen.h')).read(), re.M)}      # Where the BPM is on the play screen
+if len(T) != 2: raise SystemExit('play_screen.h: BPM_X and BPM_Y must be whole numbers')
 
 
 def jump(a, target, call):
@@ -118,7 +122,7 @@ def build(out, name='RemapMachineV8'):
     fw.replace(0x800A39E4, jump(0x800A39E4, 0x800AE928, True), jump(0x800A39E4, symbols['machine_touch'], True))
     fw.replace(0x800A3936, jump(0x800A3936, 0x800AEC1E, True), jump(0x800A3936, symbols['machine_play_tick'], True))
     # Areas v0.9.6 repaints when something changes: now the size of the pieces (and BPM in its new place)
-    for i, (v, n) in enumerate((((0, 10, 799, 79), (0, 0, 799, 83)), ((0, 92, 799, 222), (0, 83, 799, 229)), ((600, 84, 799, 124), (132, 84, 400, 132)), ((0, 232, 799, 328), (0, 230, 799, 341)), ((0, 370, 399, 476), (0, 325, 399, 479)), ((400, 370, 799, 476), (400, 325, 799, 479)))):
+    for i, (v, n) in enumerate((((0, 10, 799, 79), (0, 0, 799, 83)), ((0, 92, 799, 222), (0, 83, 799, 229)), ((600, 84, 799, 124), (T['BPM_X'] - 24, T['BPM_Y'] - 28, T['BPM_X'] + 244, T['BPM_Y'] + 20)), ((0, 232, 799, 328), (0, 230, 799, 341)), ((0, 370, 399, 476), (0, 325, 399, 479)), ((400, 370, 799, 476), (400, 325, 799, 479)))):
         fw.replace(0x800AEDA0 + 8 * i, struct.pack('<4h', *v), struct.pack('<4h', *n))
     # The remaining screens: each old dialog gets its messages through screens.c, which covers it with a window of its own
     for at_, old, f in ((0x43478, 0x48829, 'machine_position'), (0x2377C, 0x429E5, 'machine_notice'), (0x264F4, 0x434AD, 'machine_save'), (0x2C4D4, 0x43AD1, 'machine_tuner'), (0x9C30, 0x43F61, 'machine_drum'),

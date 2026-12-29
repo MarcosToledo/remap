@@ -1,0 +1,10 @@
+{
+  "Pedal": "Pedaleira",
+  "Open the simulated pedal": "Abrir a pedaleira simulada",
+  "Open the Remap folder first: the one that has studio/studio.py.": "Abra antes a pasta do Remap, a que tem studio/studio.py.",
+  "This computer is not set up for Remap yet.": "Este computador ainda não está preparado para o Remap.",
+  "Set up": "Preparar",
+  "The simulator did not start: {0}": "O simulador não abriu: {0}",
+  "The .bin is ready: {0}": "O .bin está pronto: {0}",
+  "Show in folder": "Mostrar na pasta"
+}

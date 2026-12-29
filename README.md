@@ -80,6 +80,18 @@ The source written between v0.1 and v0.9.6 was lost. That part exists only as a 
 Both editions are built on top of it. Names and comments are in English; the working notes and the text
 printed by the tests are still in Portuguese.
 
+## Remap Studio
+
+See and use the pedal on your computer while you change the code. Save a file and the simulated pedal rebuilds and comes back to the screen you were on.
+
+```
+bash studio/setup.sh              # once: Mac with Homebrew, or Linux
+```
+
+Then, in VS Code, open this folder and choose **Remap: Open the pedal** in the command palette. With any other editor, run `.venv/bin/python studio/studio.py`.
+Colours and positions of the Machine play screen are in `firmware/machine/play_screen.h`. There is no sound and no real speed, so test on a pedal too.
+`python3 studio/selftest.py` checks the studio itself. The VS Code extension is in `vscode/`.
+
 ## Taking part
 
 Bug reports, pedal test reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Remap Studio</title><link rel="icon" href="data:,">
+<style>
+@font-face { font-family: Jost; src: url(/font); font-weight: 100 900 }
+:root { --bg: #f3f1ea; --ink: #26241e; --dim: #6b6656; --line: #cfc9b8; --key: #fffdf6; --bad: #a92f1c; --good: #35702a; --body: #ded7c5; color-scheme: light }
+:root.dark { --bg: #1e1e1c; --ink: #ece7d9; --dim: #a39d8b; --line: #45423a; --key: #2c2b27; --bad: #ff8d78; --good: #9bd38a; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Jost, system-ui, sans-serif }
+main { max-width: 900px; margin: 0 auto; padding: 14px 16px 32px }
+button, select { font: inherit; color: var(--ink); background: var(--key); border: 1px solid var(--line); border-radius: 7px; padding: 5px 13px; cursor: pointer }
+button:hover:not(:disabled) { border-color: var(--dim) } button:disabled { color: var(--dim); cursor: default }
+:focus-visible { outline: 2px solid #c98a1b; outline-offset: 2px }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center } .bar .push { margin-left: auto }
+#status { min-height: 24px; margin: 10px 0; overflow-wrap: anywhere } .bad { color: var(--bad) } .good { color: var(--good) }
+.pedal { background: var(--body); border-radius: 18px; padding: 16px 16px 14px; border: 1px solid #b9b19b }
+.glass { position: relative; aspect-ratio: 5/3; background: #000; border-radius: 8px; overflow: hidden }
+#screen { width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none }
+.controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 14px; color: #26241e }
+.fs { justify-self: start; width: 74px; height: 74px; border-radius: 50%; background: #eeeae0; color: #26241e; border: 3px solid #57523f; font-weight: 600 } .fs:active { background: #cfc8b6 } .fs + .knob + .fs { justify-self: end }
+.knob { text-align: center; font-size: 14px } .knob input { display: block; width: 180px; max-width: 38vw; accent-color: #4a4438 }
+#where { color: var(--dim); font-size: 14px }
+#memory { color: var(--dim); font-size: 14px; margin: 10px 0 0 }
+ul { list-style: none; margin: 14px 0 0; padding: 0; columns: 2 300px } li { break-inside: avoid; padding: 2px 0 }
+</style>
+<main>
+  <div class="bar">
+    <select id="edition" aria-label="Edition"><option value="machine">Remap Machine</option><option value="og">Remap OG</option></select>
+    <button id="build"></button><button id="test"></button><button id="bin"></button>
+    <button id="restart" class="push"></button><button id="lang"></button>
+  </div>
+  <div id="status" role="status"></div>
+  <div class="pedal">
+    <div class="glass"><img id="screen" alt="" draggable="false"></div>
+    <div class="controls">
+      <button class="fs" id="fs1">FS1</button>
+      <label class="knob"><span id="knobname"></span><input id="knob" type="range" min="0" max="200" value="158"></label>
+      <button class="fs" id="fs2">FS2</button>
+    </div>
+  </div>
+  <p id="memory"></p>
+  <ul id="tests"></ul>
+</main>
+<script>
+const $ = id => document.getElementById(id), query = new URLSearchParams(location.search);
+const T = {
+  pt: { build: "Compilar", test: "Testar", bin: "Gerar .bin", restart: "Reiniciar pedaleira", lang: "English", knob: "Knob de volume", screen: "Tela da pedaleira simulada",
+    running: "Compilando…", waiting: "Preparando…", starting: "Compilado. Ligando a pedaleira…", same: "Compilado. Igual à versão publicada.", changed: "Compilado com as suas mudanças.", failed: "Não compilou: ", crash: "A pedaleira simulada parou: ",
+    off: "O simulador não está respondendo. Abra de novo.", testing: (a, b) => `Testando: ${a} de ${b}…`, passed: n => `Os ${n} testes passaram no emulador.`, broke: (a, b) => `${a} de ${b} testes falharam. Se você mudou posições, um teste que toca no lugar antigo pode falhar.`,
+    saved: p => `Arquivo pronto: ${p}. Instale pelo Ampero Editor.`, memory: m => `Memória livre: ${m[0].toLocaleString("pt-BR")} bytes para código, ${m[1].toLocaleString("pt-BR")} para figuras e letras.` },
+  en: { build: "Build", test: "Test", bin: "Make .bin", restart: "Restart pedal", lang: "Português", knob: "Volume knob", screen: "Screen of the simulated pedal",
+    running: "Building…", waiting: "Getting ready…", starting: "Built. Turning the pedal on…", same: "Built. Identical to the released version.", changed: "Built with your changes.", failed: "Build failed: ", crash: "The simulated pedal stopped: ",
+    off: "The simulator is not answering. Open it again.", testing: (a, b) => `Testing: ${a} of ${b}…`, passed: n => `All ${n} tests passed in the emulator.`, broke: (a, b) => `${a} of ${b} tests failed. If you moved things, a test that taps the old place can fail.`,
+    saved: p => `File ready: ${p}. Install it with Ampero Editor.`, memory: m => `Free memory: ${m[0].toLocaleString("en")} bytes for code, ${m[1].toLocaleString("en")} for pictures and letters.` } };
+let lang = "pt", state = null, frame = -1, down = false, queue = [], busy = false, last = performance.now();
+try { lang = localStorage.lang || "pt" } catch {}
+const dark = query.get("theme") ? query.get("theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; document.documentElement.classList.toggle("dark", dark);
+
+function words() {
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en"; const t = T[lang];
+  for (const k of ["build", "test", "bin", "restart", "lang"]) $(k).textContent = t[k];
+  $("knobname").textContent = t.knob; $("screen").alt = t.screen; if (state) show(state);
+}
+function show(s) {
+  state = s; const t = T[lang], done = s.tests.filter(x => x.ok !== null).length, bad = s.tests.filter(x => x.ok === false).length;
+  let text, kind = "";
+  if (s.build === "failed") { const e = s.errors[0]; text = t.failed + (e ? `${e.text} (${e.file.split(/[\\/]/).pop()}:${e.line})` : s.message); kind = "bad" }
+  else if (s.crash) { text = t.crash + s.crash; kind = "bad" }
+  else if (s.build !== "ok") text = t[s.build];
+  else if (s.testing) text = t.testing(done, s.tests.length);
+  else if (s.bin) { text = t.saved(s.bin); kind = "good" }
+  else if (s.tests.length && done === s.tests.length) { text = bad ? t.broke(bad, done) : t.passed(done); kind = bad ? "bad" : "good" }
+  else text = s.message || (s.same ? t.same : t.changed);
+  if ($("status").textContent !== text) $("status").textContent = text; $("status").className = kind;
+  $("edition").value = s.edition; $("edition").disabled = $("test").disabled = s.testing; if (s.build !== "ok") $("test").disabled = true; $("bin").disabled = s.build !== "ok";
+  $("memory").textContent = s.memory.length ? t.memory(s.memory) : "";
+  $("tests").replaceChildren(...s.tests.map(x => { const li = document.createElement("li"); li.textContent = (x.ok === null ? "… " : x.ok ? "✓ " : "✗ ") + x.name; li.className = x.ok === false ? "bad" : ""; return li }));
+  if (s.frame !== frame && s.frame) { frame = s.frame; $("screen").src = "/frame?" + frame }
+}
+async function post(path, body = {}) {
+  const r = await fetch(path, { method: "POST", headers: { "X-Remap": "1", "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.ok) show(await r.json());
+}
+/* One request at a time; while one is out, the moves of the finger are merged into the latest */
+function send(c) {
+  const p = queue.at(-1);
+  if (p && p[0] === c[0] && (c[0] === "knob" || c[0] === "touch" && p[3] === 1 && c[3] === 1 && queue.length > 1 && queue.at(-2)[0] === "touch" && queue.at(-2)[3] === 1)) queue[queue.length - 1] = c; else queue.push(c);
+  pump();
+}
+async function pump() {
+  if (busy) return; busy = true;
+  try { while (queue.length) { const c = queue; queue = []; last = performance.now(); await post("/do", { commands: c }) } }
+  catch { $("status").textContent = T[lang].off; $("status").className = "bad" } finally { busy = false }
+}
+function touch(e, on) { const b = $("screen").getBoundingClientRect(), at = (v, n) => Math.max(0, Math.min(n - 1, Math.round(v * n)));
+  send(["touch", at((e.clientX - b.left) / b.width, 800), at((e.clientY - b.top) / b.height, 480), on, 30]) }
+$("screen").onpointerdown = e => { e.preventDefault(); down = true; $("screen").setPointerCapture(e.pointerId); touch(e, 1) };
+$("screen").onpointermove = e => { if (down) touch(e, 1) };
+$("screen").onpointerup = $("screen").onpointercancel = e => { if (down) { down = false; touch(e, 0) } };
+$("fs1").onclick = () => send(["key", 0]); $("fs2").onclick = () => send(["key", 1]);
+$("knob").oninput = () => { send(["knob", +$("knob").value]); send(["wait", 30]) };
+for (const k of ["build", "test", "bin"]) $(k).onclick = () => post("/" + k).catch(() => {});
+$("restart").onclick = () => { $("knob").value = 158; post("/restart").catch(() => {}) };
+$("edition").onchange = () => post("/edition", { edition: $("edition").value }).catch(() => {});
+$("lang").onclick = () => { lang = lang === "pt" ? "en" : "pt"; try { localStorage.lang = lang } catch {} words() };
+/* The pedal's clock runs while the page is in view, so that holds and blinking work */
+setInterval(() => {
+  if (document.hidden || busy) return; const ms = Math.min(1000, Math.round(performance.now() - last));
+  if (state && state.build === "ok" && !state.crash && (down ? ms >= 60 : ms >= 400)) send(["wait", ms]);
+  else if (!down && ms >= 400) { last = performance.now(); fetch("/state").then(r => r.json()).then(show).catch(() => { $("status").textContent = T[lang].off; $("status").className = "bad" }) }
+}, 60);
+words();
+</script>
+</html>

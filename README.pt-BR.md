@@ -49,6 +49,18 @@ python3 build.py "Ampero Mini_firmware_V2.2.zip"
 O código escrito entre a v0.1 e a v0.9.6 se perdeu. Essa parte existe só como diferença binária, em
 `patches/base-v0.9.6.remap`, e as duas edições partem dela.
 
+## Remap Studio
+
+Veja e use a pedaleira no computador enquanto muda o código. Ao salvar um arquivo, a pedaleira simulada é montada de novo e volta para a tela em que você estava.
+
+```
+bash studio/setup.sh              # uma vez só: Mac com Homebrew, ou Linux
+```
+
+Depois, no VS Code, abra esta pasta e escolha **Remap: Abrir a pedaleira** (ou **Open the pedal**) na paleta de comandos. Com outro editor, rode `.venv/bin/python studio/studio.py`.
+As cores e posições da tela de tocar da Machine ficam em `firmware/machine/play_screen.h`. Não há som nem velocidade real, então teste também na pedaleira.
+`python3 studio/selftest.py` confere o próprio estúdio. O plugin do VS Code fica em `vscode/`.
+
 ## Participar
 
 Relatos de teste na pedaleira, problemas e contribuições são bem-vindos: veja [CONTRIBUTING.md](CONTRIBUTING.md).
