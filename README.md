@@ -14,7 +14,7 @@ the screen shows what each one controls. It comes in two editions with the same 
 > [!CAUTION]
 > Installing erases your user presets. You install it at your own risk.
 
-The author installed and tried Remap OG V4 and Remap Machine V8 on a real pedal. Remap OG V5 has only run in an emulator so far.
+The author installed and tried Remap OG V5 and Remap Machine V8 on a real pedal.
 
 ## Install
 

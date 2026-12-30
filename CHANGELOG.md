@@ -3,7 +3,7 @@
 "Emulator only" means that build was not tried on a real pedal.
 
 ## Remap OG
-- **V5** (2026-12-30, emulator only): the OG look on every screen. Adds global, EXP, drum, looper, tuner, save, reset, calibrate, lock, moving a block, the overload notice and the knob volume. EDIT is now pure black.
+- **V5** (2026-12-30, runs on a real pedal): the OG look on every screen. Adds global, EXP, drum, looper, tuner, save, reset, calibrate, lock, moving a block, the overload notice and the knob volume. EDIT is now pure black.
 - **V4** (2026-12-29, runs on a real pedal): three quick controls, opened by holding the preset name.
 - **V3** (2026-12-29, emulator only): tap the BPM number to set the tempo; gold marks only what a footswitch turned on.
 - **V2** (2026-12-29, emulator only): preset level and tempo screen; signal chain drawn from IN to OUT; tappable chain in the effect screen; model list in pages.
