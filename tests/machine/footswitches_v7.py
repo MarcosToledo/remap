@@ -1,6 +1,6 @@
 """Physical footswitches: same key message on v0.9.6, on V7 and on V7 with the quick controls open."""
 from scenes import *
-A='../fw/Ampero_Mini_custom_v0.9.6.bin'; B='../out/M7.bin'
+A='../fw/Ampero_Mini_custom_v0.9.6.bin'; B='../out/M8.bin'
 def run(P,ab,fs,mode,key,evs,fid):
     m=new_machine(P); c=m.c; log=[]; c.stubs[0x800a264c]=lambda c:c.r.__setitem__(0,mode)
     bs=c.stubs[0x3054]

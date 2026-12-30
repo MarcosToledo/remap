@@ -1,7 +1,7 @@
 """Quick controls: values, limits, special types, preset change midway, lock, leaving and returning. The screen stays clean."""
 import json,random
 from scenes import *
-B='../out/M7.bin'; QK=json.load(open(B+'.sym'))['quick']&~1
+B='../out/M8.bin'; QK=json.load(open(B+'.sym'))['quick']&~1
 def clean(m):
     a=m.img().copy(); m.call(0x3298c,m.c.rd(0x200053a0)); m.call(0x10074); return ImageChops.difference(a,m.img()).getbbox()
 def new_test(q=((1,0,0),(2,0,0),(2,0,1)),**k):

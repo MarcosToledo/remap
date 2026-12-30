@@ -61,3 +61,10 @@
 - Espaco: 343.880 de 352.176 bytes para figuras e letras; codigo 26.452 de 26.944. Para a V8 e preciso mover codigo para a regiao das figuras.
 - Conferido no emulador, NAO na pedaleira: `footswitches_v7.py` (tecla dos footswitches, funcoes 0 a 15: mesma resposta na v0.9.6, na V7 e na V7 com os controles abertos; a 5 nao roda no emulador em nenhuma), `quick_v7.py` (valores, limites, troca de preset, trava, sorteio), `touch_zones_v7.py` (so o BPM mudou de zona), e as provas da V6 repetidas (inter7, mi7, me7, ajt7, crua7, crue7, rnd7, grava7 = grava27, clip27).
 - Instrucoes: tocar 12,0 M; abrir os controles 10,1 M; passo do arraste 2,0 M; encher a barra do segurar 0,9 M por passo.
+
+## V8 (2026-12-30): todas as telas no visual novo
+- Codigo em `firmware/machine/screens.c`, testes em `tests/machine/screens_v8.py`.
+- Novas: DRUM, EXP (4 abas e calibracao), GLOBAL (6 abas, EQ, LEDs), LOOPER, SAVE, TUNER, RESET, LOCK, POSITION SELECT, avisos e volume do knob fisico.
+- Como funciona: a tela antiga continua viva por baixo, coberta por uma janela nossa que desenha tudo e repassa os toques como as mensagens originais. O codigo mora no lugar da antiga imagem de fundo do afinador (0x80288BD0 a 0x802D54F0).
+- Conferido no emulador, NAO na pedaleira: cada toque muda a variavel certa, registro salvo identico ao da V7, toques ao acaso sem restos de desenho, telas da V7 pixel a pixel iguais, janelas nao acumulam.
+- O emulador nao prova: som, looper gravando de verdade, afinador com sinal real, leitura do pedal de expressao, sensacao do toque.

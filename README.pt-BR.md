@@ -9,7 +9,7 @@ escolher, e a tela mostra o que cada um controla. Há duas edições, com as mes
 > [!CAUTION]
 > Instalar apaga os seus presets. A instalação é por sua conta e risco.
 
-O autor montou o Remap OG V4 e o Remap Machine V7 com as páginas abaixo, instalou e testou os dois numa pedaleira de verdade.
+O autor instalou e testou o Remap OG V4 e o Remap Machine V7 numa pedaleira de verdade. O Remap Machine V8 ainda só rodou em emulador.
 
 Um exemplo do que muda: ao abrir um efeito para ajustar ou trocar o modelo, a cadeia inteira continua no alto da tela.
 Toque em outro bloco ali e passe direto para ele, sem voltar para a EDIT.
@@ -17,7 +17,7 @@ Toque em outro bloco ali e passe direto para ele, sem voltar para a EDIT.
 ## Instalar
 
 1. Baixe o **Ampero Mini Firmware V2.2** na [página de suporte da Hotone](https://www.hotone.com/support/12?expand=2).
-2. Baixe um montador na [página de Releases](../../releases): `RemapOGV4-builder.html` ou `RemapMachineV7-builder.html`.
+2. Baixe um montador na [página de Releases](../../releases): `RemapOGV4-builder.html` ou `RemapMachineV8-builder.html`.
 3. Abra no navegador e escolha o arquivo da Hotone. Salve o `.bin` que ele cria. O seu arquivo não é enviado a ninguém.
 4. No Ampero Editor, use **Export All Patches** e anote os ajustes de GLOBAL. Feche o editor e desligue a fonte e o USB.
 5. Segure o **footswitch 1** enquanto liga a fonte e depois conecte o USB.

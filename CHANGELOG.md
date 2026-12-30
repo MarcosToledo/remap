@@ -9,6 +9,7 @@
 - **V1** (2026-12-28, emulator only): new effect screen; Jost typeface on every screen.
 
 ## Remap Machine
+- **V8** (2026-12-30, emulator only): the new look on every screen. Adds drum, EXP, global, looper, tuner, save, reset, calibrate, lock, moving a block, notices and the knob volume.
 - **V7** (2026-12-29, runs on a real pedal): tap the BPM number to set the tempo; three quick controls. Fixes two V6 faults on the play screen: the BPM number did not refresh, and blocks did not sink when touched.
 - **V6** (2026-12-29, emulator only): new look with physical-looking keys on the play, EDIT, effect, model list, level and tempo, menu and preset screens.
 - **V5** (2026-12-28, emulator only): preset level and tempo screen.

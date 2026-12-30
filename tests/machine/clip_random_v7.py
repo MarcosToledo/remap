@@ -13,4 +13,4 @@ def run(P):
     c.u.ctl_flush_tb(); I=[]
     for md in (1,2,0): I.append(mode(m,md,z=9 if md==1 else 0x24 if md else 4))
     return n[0],I
-a,b=run('../out/M7.bin'),run('../out/M7f.bin'); print('recorte: pecas',a[0],b[0],[ImageChops.difference(p,q).getbbox() for p,q in zip(a[1],b[1])]); a[1][0].save('../out/clip.png')
+a,b=run('../out/M8.bin'),run('../out/M8f.bin'); print('recorte: pecas',a[0],b[0],[ImageChops.difference(p,q).getbbox() for p,q in zip(a[1],b[1])]); a[1][0].save('../out/clip.png')

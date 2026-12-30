@@ -36,7 +36,7 @@ class Firmware:
         self.image = 48 + struct.unpack_from("<I", self.fw, 48)[0]
         _, self.rom_n, _, self.ram_n = struct.unpack_from("<4I", self.fw, self.image)
         self.rom = self.image + 0x1C; self.ram = self.rom + self.rom_n
-        self.next_free = FREE[0][0]
+        self.next_free, self.limit = FREE[0]
 
     def where(self, a, n=1):
         if a >= SDRAM:
@@ -60,10 +60,16 @@ class Firmware:
         """Writes to a zeroed area. Without `at`, uses the next free one. Returns the address."""
         if at is None:
             at = self.next_free = (self.next_free + 3) & ~3
-            assert at + len(data) <= FREE[0][1], "does not fit: %d bytes short" % (at + len(data) - FREE[0][1])
+            assert at + len(data) <= self.limit, "does not fit: %d bytes short" % (at + len(data) - self.limit)
             self.next_free += len(data)
         self.replace(at, bytes(len(data)), data)
         return at
+
+    def reclaim(self, a, end, sha):
+        """Clears data that nothing uses any more, after checking it is what we expect. The space can then be written to."""
+        o = self.where(a, end - a)
+        assert hashlib.sha256(self.fw[o:o + end - a]).hexdigest() == sha, "unexpected data at 0x%08x" % a
+        self.fw[o:o + end - a] = bytes(end - a)
 
     def code(self, sources, defines=()):
         """Compiles the .c/.s files, links them in the free area and returns {symbol: address}. Add 1 (Thumb) when using one."""

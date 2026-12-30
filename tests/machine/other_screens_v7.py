@@ -2,7 +2,7 @@
 from scenes import *
 import os,signal,hashlib
 R={}
-for P in ('../fw/Ampero_Mini_custom_v0.9.6.bin','../out/M7.bin'):
+for P in ('../fw/Ampero_Mini_custom_v0.9.6.bin','../out/M8.bin'):
     m=new_machine(P); scene(m,tg=T)
     for st in (2,3,5,6,7,8,9,10,13):
         r,w=os.pipe()

@@ -1,6 +1,6 @@
 """EDIT: same actions on v0.9.6 and on the new build (each with the taps of its own screen)."""
 import json; import edit; from edit import *
-B='/root/work/out/M7.bin'; CARD1=json.load(open(B+'.sym'))['card1']
+B='/root/work/out/M8.bin'; CARD1=json.load(open(B+'.sym'))['card1']
 PT={(70,420):(218,410),(590,420):(88,410),(720,420):(712,410),(320,420):(450,410),(590,200):(88,200),(400,222):(400,222)}
 for i in range(9): PT[block_xy(i)]=block_xy(i)
 def map_tap(t): return PT.get(t,t)
@@ -9,7 +9,7 @@ def check_full(m,ch,k):
     c=m.c
     if c.rd(ST)!=2 or c.rd(0x20005442,1) or not c.rd(0x800affc4): return
     a=m.img()
-    for w in (c.rd(0x2000547c),c.rd(0x800affc4),c.rd(CARD1)): 
+    for w in (c.rd(0x2000547c),c.rd(0x800affc4),c.rd(CARD1) if edit.NEW_SCREEN else 0):
         if w: m.call(0x3298c,w)
     m.call(0x10074); b=m.img(); d=ImageChops.difference(a,b).getbbox()
     if d: ch.append(('PINTURA',k,d)); a.save(f'../out/pa{len(ch)}_{os.getpid()}.png'); b.save(f'../out/pb{len(ch)}_{os.getpid()}.png')

@@ -2,7 +2,7 @@
 import sys,os,pickle,signal
 from menu_scenes import *
 from unicorn import UC_HOOK_CODE
-A='/root/work/fw/Ampero_Mini_custom_v0.9.6.bin'; B='/root/work/out/M7.bin'
+A='/root/work/fw/Ampero_Mini_custom_v0.9.6.bin'; B='/root/work/out/M8.bin'
 def state(m):
     c=m.c; g=lambda a:c.rd(a,1)
     return (c.rd(ST),[g(a) for a in (0x800aed80,0x800aed81,0x800aed84,0x800aed85,0x800aed8c,0x800b0ca7,0x800b0ca8,0x800b0c38)],c.rd(0x800b0c40),bytes(c.u.mem_read(0x800b0c44,45)).hex(),c.rd(TEMPO,2))

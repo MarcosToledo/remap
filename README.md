@@ -7,19 +7,19 @@ the screen shows what each one controls. It comes in two editions with the same 
 
 | Remap OG | Remap Machine |
 |---|---|
-| ![Remap OG screens: black background, thin lines](images/remap-og-v4.png) | ![Remap Machine screens: light panel with keys and faders](images/remap-machine-v7.png) |
+| ![Remap OG screens: black background, thin lines](images/remap-og-v4.png) | ![Remap Machine screens: light panel with keys and faders](images/remap-machine-v8.png) |
 
 *Pictures drawn by the firmware running in an emulator, not photos.*
 
 > [!CAUTION]
 > Installing erases your user presets. You install it at your own risk.
 
-Remap OG V4 and Remap Machine V7 were built with the pages below, then installed and tried on a real pedal by the author.
+The author installed and tried Remap OG V4 and Remap Machine V7 on a real pedal. Remap Machine V8 has only run in an emulator so far.
 
 ## Install
 
 1. Download **Ampero Mini Firmware V2.2** from [Hotone's support page](https://www.hotone.com/support/12?expand=2).
-2. Download a builder from the [Releases page](../../releases): `RemapOGV4-builder.html` or `RemapMachineV7-builder.html`.
+2. Download a builder from the [Releases page](../../releases): `RemapOGV4-builder.html` or `RemapMachineV8-builder.html`.
 3. Open it in your browser and choose Hotone's file. Save the `.bin` it makes. Your file is not uploaded.
 4. In Ampero Editor, use **Export All Patches** and write down your GLOBAL settings. Close the editor and unplug power and USB.
 5. Hold **footswitch 1** while you connect power, then connect USB.
@@ -44,7 +44,7 @@ To go back, install Hotone's V2.2 the same way.
 
 - An early build froze on a real pedal and the cause was never found.
 - Factory presets, the IN/OUT meters and HSM Studio's scenes have no button on screen.
-- In Remap Machine, the save, tuner, looper, drum, EXP and global screens still have the old dark look.
+- In Remap Machine, the screens added in V8 stay in English when you pick another language.
 
 ## Build from source
 

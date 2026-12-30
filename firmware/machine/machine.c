@@ -55,15 +55,15 @@ enum { Z_MENU = 1, Z_PREV, Z_NEXT, Z_FS1, Z_FS2, Z_NAME = 7, Z_BPM = 10, Z_CLOSE
 
 /* Fonts: address, baseline, cap height. T86 only has capitals, digits and symbols. */
 struct face { u32 font; u8 base, cap; };
-enum { T86, T62, T50, T38, T32, T25, T21, T18, T22 };          /* T22 is the medium weight, for labels */
-static const struct face faces[] = {{F_86, F_86_BASE, 60}, {F_62, F_62_BASE, 43}, {F_50, F_50_BASE, 35}, {F_38, F_38_BASE, 27}, {F_32, F_32_BASE, 22}, {F_25, F_25_BASE, 18}, {F_21, F_21_BASE, 15}, {F_18, F_18_BASE, 13}, {F_22, F_22_BASE, 15}};
+enum { T86, T62, T50, T38, T32, T25, T21, T18, T22, T190, T150, T100 };      /* T22 is the medium weight, for labels; the last three only have a few letters */
+static const struct face faces[] = {{F_86, F_86_BASE, 60}, {F_62, F_62_BASE, 43}, {F_50, F_50_BASE, 35}, {F_38, F_38_BASE, 27}, {F_32, F_32_BASE, 22}, {F_25, F_25_BASE, 18}, {F_21, F_21_BASE, 15}, {F_18, F_18_BASE, 13}, {F_22, F_22_BASE, 15}, {F_190, F_190_BASE, 133}, {F_150, F_150_BASE, 105}, {F_100, F_100_BASE, 70}};
 /* States of a piece: neutral, off, on, on by a footswitch (the only lit one) */
 enum { K, OFFK, ONK, LIT };
 static const u32 cap_art[4][2] = {{P_K0, P_K1}, {P_OFF0, P_OFF1}, {P_ON0, P_ON1}, {P_LIT0, P_LIT1}};
 static const u32 chosen_art[3][2] = {{P_SEL_OFF0, P_SEL_OFF1}, {P_SEL_ON0, P_SEL_ON1}, {P_SEL_LIT0, P_SEL_LIT1}};
 static const u32 text_ink[4] = {INK, INK, CREAM, ONLIT};
 static const u32 fs_art[2][2][2] = {{{P_FS00, P_FS00}, {P_FS01, P_FS01}}, {{P_FS100, P_FS101}, {P_FS110, P_FS111}}};
-static const u32 grip[2] = {P_GRIP0, P_GRIP1}, grip_wide[2] = {P_GRIPV0, P_GRIPV1}, edit_art[2] = {P_EDIT0, P_EDIT1}, hold_art[2] = {P_BAR0, P_BAR1};
+static const u32 grip[2] = {P_GRIP0, P_GRIP1}, grip_wide[2] = {P_GRIPV0, P_GRIPV1}, grip_small[2] = {P_GRIPS0, P_GRIPS1}, grip_flat[2] = {P_GRIPF0, P_GRIPF1}, roll[2] = {P_ROLL0, P_ROLL1}, edit_art[2] = {P_EDIT0, P_EDIT1}, hold_art[2] = {P_BAR0, P_BAR1};
 #define SINK 5                                                  /* How far a key sinks */
 
 /* Draws a piece in one go. The original routine writes each run and copies it to the screen one by one. This one
@@ -136,7 +136,7 @@ static void whole_screen(int on) {
 
 /* Writes with the baseline at y; returns where the text ends */
 static int put_font(const char *s, int x, int y, u32 font, int base, u32 color) {
-    gui_font(font); int w = text_width(s); s16 r[4] = {(s16)x, (s16)(y - base), (s16)(x + w + 8), (s16)(y - base + 120)};
+    gui_font(font); int w = text_width(s); s16 r[4] = {(s16)x, (s16)(y - base), (s16)(x + w + 8), (s16)(y - base + 240)};
     int inside = origin[0] >= 0, ox = origin[0], oy = origin[1];
     if (inside) { whole_screen(0); r[0] = (s16)(r[0] - ox); r[2] = (s16)(r[2] - ox); r[1] = (s16)(r[1] - oy); r[3] = (s16)(r[3] - oy); }
     gui_color(BGR(color)); gui_text_mode(2); gui_text_in(s, r, 0); if (inside) whole_screen(1);
@@ -331,10 +331,6 @@ void machine_play_tick(void) {
     }
     quick.shown = quick.open;
     FW(void (*)(void), 0x800aec1e)();
-    if (quick.choosing && STATE == 7) {                        /* CTRL/EXP opens straight on Quick Access Para */
-        u32 dlg = B32(0x20005b68), list = item_of(dlg, 0x830); struct msg m = {0x26, dlg, list, 2};
-        if (list) { B16(object_of(list) + 0x90) = 1; invalidate(list); FW(void (*)(const struct msg *), 0x45024)(&m); }
-    }
     if (STATE != 1 || !GO_TO) quick.choosing = 0;
 }
 
@@ -655,7 +651,9 @@ static u32 mix(u32 h, u32 v);
 /* The card's bar fills while the finger holds: half a second, in 16 steps */
 static int hold_step(void) { u32 k = (FS_PRESSED & 0xff) == 1 ? (NOW - B32(0x800affd0)) * 16 / 500 : 0; return k > 16 ? 16 : (int)k; }
 /* Runs on every pass, outside painting: the lower cards disappear and return while a block is dragged */
+static void position_tick(void);
 void machine_edit_tick(u32 dlg) {
+    position_tick();
     if (volume_tick(dlg)) return;
     static u8 cards = 1; u8 now = (u8)shown(item_of(dlg, ID_VALUES));
     if (now != cards) { s16 r[4] = {156, 340, 643, 479}; cards = now; invalidate_rect(dlg, r); }
@@ -955,3 +953,5 @@ void machine_tick(void) {
     if (ADJUSTING && ADJUST_DLG) { CRUMB = 2; adjust_tick(ADJUST_DLG); }
     CRUMB = 3;
 }
+
+#include "screens.c"

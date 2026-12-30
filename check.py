@@ -36,10 +36,18 @@ TESTS = [                           # name, folder, command, how to read the res
     ("Machine: EDIT", "m", "edit_v7.py 0 4", same),
     ("Machine: EDIT, random taps", "m", "edit_random_v7.py 1", has("acoes 26 diferencas []")),
     ("Machine: effect screen", "m", "effect_v7.py 0 4", lambda o: "DIFERE" not in o and len(re.findall(r"^b\d ok \d+", o, re.M)) >= 2 and "saida ok" in o),
-    ("Machine: screen refresh", "m", "leftovers.py ../out/M7.bin", golden("leftovers")),
+    ("Machine: screen refresh", "m", "leftovers.py ../out/M8.bin", golden("leftovers")),
     ("Machine: quick controls, values", "m", "quick_v7.py 0", golden("quick_v7-0")),
     ("Machine: quick controls, special types", "m", "quick_v7.py 1", golden("quick_v7-1")),
     ("Machine: quick controls, preset change and lock", "m", "quick_v7.py 2", golden("quick_v7-2")),
+    ("Machine: drum, what each tap changes", "m", "screens_v8.py actions drum", golden("screens_v8-drum")),
+    ("Machine: EXP, what each tap changes", "m", "screens_v8.py actions exp", golden("screens_v8-exp")),
+    ("Machine: global, what each tap changes", "m", "screens_v8.py actions global", golden("screens_v8-global")),
+    ("Machine: looper, what each tap changes", "m", "screens_v8.py actions looper", golden("screens_v8-looper")),
+    ("Machine: tuner, reset and calibrate", "m", "screens_v8.py actions others", golden("screens_v8-others")),
+    ("Machine: saving a preset", "m", "screens_v8.py save", golden("screens_v8-save")),
+    ("Machine: opening screens again and again", "m", "screens_v8.py windows", has("windows ok")),
+    *[("Machine: screen %d, random taps" % s, "m", "screens_v8.py leftovers %d 1" % s, has("compared enough differences 0")) for s in (3, 4, 5, 6, 7, 8, 10, 13)],
 ]
 
 

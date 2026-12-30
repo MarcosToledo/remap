@@ -64,7 +64,41 @@ def all_pieces():
     return p
 
 
-WIDE = ('k', 'off', 'on', 'lit', 'sel_', 'glass', 'track', 'bar', 'tag', 'edit', 'ruler')
+def more_pieces():
+    """Pieces of the screens drawn by screens.c, on a sheet of their own."""
+    G, CREAM, OFF, ON, TRACK = '#12110E', '#F6EDD6', '#EFE7CE', '#4A4438', '#2B2820'; p = {}
+    def put(n, w, h, bg, c): p[n] = (w, h, el(0, 0, w, h, f'background:{bg};overflow:hidden', c))
+    svg = lambda w, h, c, box='': f'<svg width="{w}" height="{h}" viewBox="{box or f"0 0 {w} {h}"}" style="position:absolute;left:0;top:0">{c}</svg>'
+    line = lambda d, w, c=CREAM: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    put('inset', 60, 74, FACE, el(0, 0, 60, 72, 'border-radius:12px;background:#12110E;box-shadow:inset 0 5px 7px #000,0 2px 0 #FFFDF6'))
+    put('trackf', 60, 19, FACE, el(0, 0, 60, 16, 'border-radius:9px;background:#2B2820;box-shadow:0 2px 0 #FFFDF6'))
+    turned = lambda n, w: f'<span style="transform:rotate(90deg)">{ribs(n, w)}</span>'
+    for d in (0, 1):
+        put(f'grips{d}', 54, 41, FACE, cap(2, 0, 50, 34, 'k', d, 10, ribs(6, 18)))
+        put(f'gripf{d}', 64, 46, FACE, cap(0, 0, 64, 38, 'k', d, 10, turned(4, 42)))
+        put(f'roll{d}', 48, 72, PANEL, el(4, 0, 40, 72, 'background:' + TRACK) + cap(0, 0, 48, 64, 'k', d, 11, turned(5, 28)))
+    curve = lambda d: svg(128, 96, line('M4 92H124M4 92V6', 2.5, '#6F6856') + line(d, 5))
+    for i, d in enumerate(('M4 92L122 10', 'M4 92C70 90 110 70 122 10', 'M4 92C16 32 56 12 122 10')): put(f'curve{i}', 128, 96, G, curve(d))
+    base = '<rect x="70" y="148" width="280" height="56" rx="8" fill="#37332B" stroke="#C2BAA5" stroke-width="3"/>'
+    for i, (a, d) in enumerate(((-24, 'M112 18v44M98 48l14 18 14-18'), (2, 'M300 46v44M286 76l14 18 14-18'))):
+        put(f'pedal{i}', 500, 250, G, svg(500, 250, base + f'<g transform="rotate({a} 150 140)"><rect x="66" y="112" width="288" height="26" rx="8" fill="#DED7C5" stroke="{CREAM}" stroke-width="3"/></g><circle cx="150" cy="142" r="15" fill="{G}" stroke="{CREAM}" stroke-width="4"/>' + line(d, 9), '0 0 420 220'))
+    put('warn', 70, 62, G, svg(70, 62, line('M35 4L67 58H3z', 5) + line('M35 23v18', 6) + f'<circle cx="35" cy="49" r="3.5" fill="{CREAM}"/>'))
+    put('done', 80, 70, G, svg(80, 70, line('M8 36l22 22L72 10', 10)))
+    put('lock', 34, 40, G, svg(34, 40, f'<path d="M8 18v-6a9 9 0 0 1 18 0v6" fill="none" stroke="{CREAM}" stroke-width="5"/><rect x="2" y="17" width="30" height="21" rx="4" fill="{CREAM}"/>'))
+    shape = lambda c, col=INK: svg(32, 32, c.replace('*', f'fill="{col}"'))
+    put('rec', 32, 32, FACE, shape('<circle cx="16" cy="16" r="12" */>')); put('play', 32, 32, FACE, shape('<path d="M8 4v24l19-12z" */>')); put('stop', 32, 32, FACE, shape('<rect x="6" y="6" width="20" height="20" rx="3" */>'))
+    put('playbig', 66, 66, FACE, svg(66, 66, f'<path d="M14 6v54l44-27z" fill="{INK}"/>')); put('stopbig', 66, 66, ON, svg(66, 66, f'<rect x="9" y="9" width="48" height="48" rx="5" fill="{CREAM}"/>'))
+    put('dub', 32, 32, FACE, shape('<path d="M16 3l13 13-13 13L3 16z" */>'))
+    # The pitch signs are drawn: the font only has letters, digits and punctuation
+    def sharp(w, h, c, k): return svg(w, h, line('M9 3V35M17 3V35', k, c) + line('M3 14L23 11M3 27L23 24', k + 1, c), '0 0 26 38')
+    put('sharp', 26, 50, G, sharp(26, 50, CREAM, 3)); put('sharp2', 24, 36, G, sharp(24, 36, '#A8A08B', 3))
+    put('flat', 24, 36, G, svg(24, 36, line('M6 3V33C16 27 20 22 17 17C14 13 8 16 6 20', 3.4, '#A8A08B')))
+    put('mark', 6, 14, G, el(0, 0, 6, 14, 'background:' + CREAM))
+    put('space', 36, 20, OFF, svg(36, 20, line('M4 5v9h28V5', 3.5, INK))); put('erase', 40, 28, OFF, svg(40, 28, f'<path d="M12 4h22v20H12L3 14zM17 9l10 10M27 9L17 19" fill="none" stroke="{INK}" stroke-width="3"/>', '0 0 38 28'))
+    return p
+
+
+WIDE = ('inset', 'trackf', 'k', 'off', 'on', 'lit', 'sel_', 'glass', 'track', 'bar', 'tag', 'edit', 'ruler')
 
 
 def photograph(items, out):
@@ -139,7 +173,11 @@ def make_font(glyphs, H, base, header, at, bits=2):
 
 
 def jost(weight, px, codes=range(32, 127)):
-    """Letters cropped to the tallest glyph used. Returns ({code: (mask, advance)}, height, baseline)."""
+    """Letters cropped to the tallest glyph used. Returns ({code: (mask, advance)}, height, baseline).
+    `codes` may be a string with the few letters wanted; the ones in between stay blank."""
+    if isinstance(codes, str):
+        g, H, b = jost(weight, px, sorted(set(map(ord, codes))))
+        return {c: g.get(c) or (Image.new('L', (1, H)), 1) for c in range(min(g), max(g) + 1)}, H, b
     from PIL import ImageFont
     F = ImageFont.truetype(f'{JOST}/Jost-{weight}.ttf', px); bb = {c: F.getbbox(chr(c), anchor='ls') for c in codes}
     top = -min(b[1] for b in bb.values()); bot = max(b[3] for b in bb.values()); g = {}

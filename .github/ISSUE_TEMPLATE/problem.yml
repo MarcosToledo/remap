@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: { label: Version, description: "As shown in GLOBAL > About", placeholder: RemapMachineV7 }
+    attributes: { label: Version, description: "As shown in GLOBAL > About", placeholder: RemapMachineV8 }
     validations: { required: true }
   - type: textarea
     id: steps
