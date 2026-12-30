@@ -40,6 +40,12 @@ To go back, install Hotone's V2.2 the same way.
 - Tap the BPM number on the play screen to set the tempo.
 - Hold the preset name for half a second to open three quick controls. CHOOSE picks what they change.
 
+## More screens
+
+The rest of Remap Machine V8: drum, EXP, global, looper, tuner, save, knob volume, moving a block, calibrate, reset and lock.
+
+![Twelve more Remap Machine screens with the same light panel and keys](images/remap-machine-v8-screens.png)
+
 ## Known limits
 
 - An early build froze on a real pedal and the cause was never found.

@@ -14,6 +14,18 @@ O autor instalou e testou o Remap OG V4 e o Remap Machine V7 numa pedaleira de v
 Um exemplo do que muda: ao abrir um efeito para ajustar ou trocar o modelo, a cadeia inteira continua no alto da tela.
 Toque em outro bloco ali e passe direto para ele, sem voltar para a EDIT.
 
+## Telas
+
+O Remap Machine V8: tocar, controles rápidos, EDIT, efeito, bateria e looper.
+
+![Seis telas do Remap Machine: painel claro com teclas e faders](images/remap-machine-v8.png)
+
+E as outras telas: EXP, global, afinador, salvar, volume, mover um bloco, calibrar, restaurar e travar.
+
+![Doze telas do Remap Machine com o mesmo painel claro](images/remap-machine-v8-screens.png)
+
+*Imagens desenhadas pelo firmware num emulador, não são fotos.*
+
 ## Instalar
 
 1. Baixe o **Ampero Mini Firmware V2.2** na [página de suporte da Hotone](https://www.hotone.com/support/12?expand=2).
