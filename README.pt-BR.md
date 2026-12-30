@@ -7,8 +7,12 @@ escolher, e a tela mostra o que cada um controla. Há duas edições, com as mes
 **Remap OG** (tela preta) e **Remap Machine** (painel claro com teclas e faders).
 
 > [!CAUTION]
-> **O Remap OG V4 e o Remap Machine V7 só foram testados em emulador.** Ainda não rodaram numa pedaleira de verdade.
 > Instalar apaga os seus presets. A instalação é por sua conta e risco.
+
+O autor montou o Remap OG V4 e o Remap Machine V7 com as páginas abaixo, instalou e testou os dois numa pedaleira de verdade.
+
+Um exemplo do que muda: ao abrir um efeito para ajustar ou trocar o modelo, a cadeia inteira continua no alto da tela.
+Toque em outro bloco ali e passe direto para ele, sem voltar para a EDIT.
 
 ## Instalar
 

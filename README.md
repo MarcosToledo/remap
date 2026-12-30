@@ -12,8 +12,9 @@ the screen shows what each one controls. It comes in two editions with the same 
 *Pictures drawn by the firmware running in an emulator, not photos.*
 
 > [!CAUTION]
-> **Remap OG V4 and Remap Machine V7 have been tested in an emulator only.** They have not run on a real pedal yet.
 > Installing erases your user presets. You install it at your own risk.
+
+Remap OG V4 and Remap Machine V7 were built with the pages below, then installed and tried on a real pedal by the author.
 
 ## Install
 
@@ -32,7 +33,8 @@ To go back, install Hotone's V2.2 the same way.
 - The play screen shows what each footswitch controls, whether it is on, the knob volume and the tempo.
 - PRESETS opens a list you can reorder. Tap the preset name to open EDIT. UNSAVED appears when you have not saved.
 - EDIT draws the signal chain. Drag a block to change its order.
-- The effect screen has model and values in one place, and a chain to jump to another block.
+- The effect screen has model and values in one place, and keeps your whole chain at the top. Tap another block there to
+  adjust it or swap its model, without going back to EDIT.
 - Preset level and tempo have their own screen, opened from VOL in EDIT.
 - The audio gap when an effect switches is shorter: 7 to 9 ms instead of 29 ms, measured in the emulator.
 - Tap the BPM number on the play screen to set the tempo.

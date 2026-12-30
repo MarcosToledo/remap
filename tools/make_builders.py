@@ -3,8 +3,8 @@ import base64, os, struct, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SIZE = 7598420
 STATUS = {
-    "RemapOGV4": "This build was tested in an emulator only. It has not run on a real pedal yet.",
-    "RemapMachineV7": "This build was tested in an emulator only. It has not run on a real pedal yet. An earlier build, Remap Machine V1, has.",
+    "RemapOGV4": "The author installed and tried this build on a real pedal.",
+    "RemapMachineV7": "The author installed and tried this build on a real pedal.",
 }
 TITLE = {"RemapOGV4": "Remap OG V4", "RemapMachineV7": "Remap Machine V7"}
 os.makedirs(os.path.join(R, "dist"), exist_ok=True)

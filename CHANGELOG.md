@@ -1,15 +1,15 @@
 # Changelog
 
-"Emulator only" means the build has not run on a real pedal yet.
+"Emulator only" means that build was not tried on a real pedal.
 
 ## Remap OG
-- **V4** (2026-12-29, emulator only): three quick controls, opened by holding the preset name.
+- **V4** (2026-12-29, runs on a real pedal): three quick controls, opened by holding the preset name.
 - **V3** (2026-12-29, emulator only): tap the BPM number to set the tempo; gold marks only what a footswitch turned on.
 - **V2** (2026-12-29, emulator only): preset level and tempo screen; signal chain drawn from IN to OUT; tappable chain in the effect screen; model list in pages.
 - **V1** (2026-12-28, emulator only): new effect screen; Jost typeface on every screen.
 
 ## Remap Machine
-- **V7** (2026-12-29, emulator only): tap the BPM number to set the tempo; three quick controls. Fixes two V6 faults on the play screen: the BPM number did not refresh, and blocks did not sink when touched.
+- **V7** (2026-12-29, runs on a real pedal): tap the BPM number to set the tempo; three quick controls. Fixes two V6 faults on the play screen: the BPM number did not refresh, and blocks did not sink when touched.
 - **V6** (2026-12-29, emulator only): new look with physical-looking keys on the play, EDIT, effect, model list, level and tempo, menu and preset screens.
 - **V5** (2026-12-28, emulator only): preset level and tempo screen.
 - **V4** (2026-12-28, emulator only): effect screen and model list.
