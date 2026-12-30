@@ -54,6 +54,8 @@ The screens that Remap OG V5 redraws, plus EDIT: global, EXP, drum, looper, tune
 
 - An early build froze on a real pedal and the cause was never found.
 - Factory presets, the IN/OUT meters and HSM Studio's scenes have no button on screen.
+- In Remap OG V5, a large EDIT button can cover the parameter values the second time you open EDIT. It comes from v0.9.6, was
+  seen only in the emulator, and does not change the sound or your presets.
 - The screens added in Remap OG V5 and Remap Machine V8 stay mostly in English when you pick another language.
 - Remap OG is always gold: GLOBAL > DISPLAY > COLOR still saves your choice but does not change the screens.
 
