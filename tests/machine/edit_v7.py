@@ -9,7 +9,7 @@ def check_full(m,ch,k):
     c=m.c
     if c.rd(ST)!=2 or c.rd(0x20005442,1) or not c.rd(0x800affc4): return
     a=m.img()
-    for w in (c.rd(0x2000547c),c.rd(0x800affc4),c.rd(CARD1) if edit.NEW_SCREEN else 0):
+    for w in (c.rd(0x2000547c),c.rd(0x800affc4),c.rd(CARD1) if getattr(edit,'NEW_SCREEN',1) else 0):
         if w: m.call(0x3298c,w)
     m.call(0x10074); b=m.img(); d=ImageChops.difference(a,b).getbbox()
     if d: ch.append(('PINTURA',k,d)); a.save(f'../out/pa{len(ch)}_{os.getpid()}.png'); b.save(f'../out/pb{len(ch)}_{os.getpid()}.png')
