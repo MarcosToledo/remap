@@ -7,19 +7,19 @@ the screen shows what each one controls. It comes in two editions with the same 
 
 | Remap OG | Remap Machine |
 |---|---|
-| ![Remap OG screens: black background, thin lines](images/remap-og-v4.png) | ![Remap Machine screens: light panel with keys and faders](images/remap-machine-v8.png) |
+| ![Remap OG screens: black background, thin lines](images/remap-og-v5.png) | ![Remap Machine screens: light panel with keys and faders](images/remap-machine-v8.png) |
 
 *Pictures drawn by the firmware running in an emulator, not photos.*
 
 > [!CAUTION]
 > Installing erases your user presets. You install it at your own risk.
 
-The author installed and tried Remap OG V4 and Remap Machine V8 on a real pedal.
+The author installed and tried Remap OG V4 and Remap Machine V8 on a real pedal. Remap OG V5 has only run in an emulator so far.
 
 ## Install
 
 1. Download **Ampero Mini Firmware V2.2** from [Hotone's support page](https://www.hotone.com/support/12?expand=2).
-2. Download a builder from the [Releases page](../../releases): `RemapOGV4-builder.html` or `RemapMachineV8-builder.html`.
+2. Download a builder from the [Releases page](../../releases): `RemapOGV5-builder.html` or `RemapMachineV8-builder.html`.
 3. Open it in your browser and choose Hotone's file. Save the `.bin` it makes. Your file is not uploaded.
 4. In Ampero Editor, use **Export All Patches** and write down your GLOBAL settings. Close the editor and unplug power and USB.
 5. Hold **footswitch 1** while you connect power, then connect USB.
@@ -46,11 +46,16 @@ The rest of Remap Machine V8: drum, EXP, global, looper, tuner, save, knob volum
 
 ![Twelve more Remap Machine screens with the same light panel and keys](images/remap-machine-v8-screens.png)
 
+The screens that Remap OG V5 redraws, plus EDIT: global, EXP, drum, looper, tuner, save, calibrate, reset, lock, moving a block, the overload notice and the knob volume.
+
+![Twenty-seven Remap OG screens: black background, thin lines, gold only on what a footswitch turned on](images/remap-og-v5-screens.png)
+
 ## Known limits
 
 - An early build froze on a real pedal and the cause was never found.
 - Factory presets, the IN/OUT meters and HSM Studio's scenes have no button on screen.
-- In Remap Machine, the screens added in V8 stay in English when you pick another language.
+- The screens added in Remap OG V5 and Remap Machine V8 stay mostly in English when you pick another language.
+- Remap OG is always gold: GLOBAL > DISPLAY > COLOR still saves your choice but does not change the screens.
 
 ## Build from source
 

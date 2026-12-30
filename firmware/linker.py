@@ -77,7 +77,7 @@ def mov_encode(first, second, value):
     return first, second
 
 
-def link(objects):
+def link(objects, known=()):
     image = bytearray()
     for obj in objects:
         for index, section in enumerate(obj.sections):
@@ -91,7 +91,7 @@ def link(objects):
             obj.address[index] = BASE + len(image)
             image += bytes(size) if kind == 8 else obj.data[offset:offset + size]
 
-    defined = {}
+    defined = dict(known)
     for obj in objects:
         for name, value, info, shndx in obj.symbols:
             if info >> 4 and shndx in obj.address:               # global, defined

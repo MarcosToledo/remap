@@ -2,7 +2,7 @@
 import sys
 from scenes import *
 from unicorn import UC_HOOK_CODE
-A='/root/work/fw/Ampero_Mini_custom_v0.9.6.bin'; B='/root/work/out/OG4.bin'
+A='/root/work/fw/Ampero_Mini_custom_v0.9.6.bin'; B='/root/work/out/OG5.bin'
 def state(m):
     c=m.c; return (c.rd(ST),c.rd(0x800aed80,1),c.rd(0x800aed81,1),c.rd(0x800aed84,1),c.rd(0x800aed85,1),c.rd(0x800aed8c,1),c.rd(0x20005446,1),bytes(c.u.mem_read(0x20008b8e,9)).hex(),c.rd(0x2000a0bc),c.rd(0x2000a0c0))
 seqs={ 'menu':[(715,40)],'presets':[(570,40)],'ant':[(60,160)],'prox':[(740,160)],'nome':[(400,170)],'fs1':[(200,420)],'fs2':[(600,420)],'menu-voltar':[(715,40),(60,40)],'presets-voltar':[(570,40),(60,40)],'vazio':[(200,40)]}

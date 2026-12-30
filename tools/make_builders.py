@@ -3,10 +3,10 @@ import base64, os, struct, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SIZE = 7598420
 STATUS = {
-    "RemapOGV4": "The author installed and tried this build on a real pedal.",
+    "RemapOGV5": "This build was tested in an emulator only. It has not run on a real pedal yet. The previous build, Remap OG V4, has.",
     "RemapMachineV8": "The author installed and tried this build on a real pedal.",
 }
-TITLE = {"RemapOGV4": "Remap OG V4", "RemapMachineV8": "Remap Machine V8"}
+TITLE = {"RemapOGV5": "Remap OG V5", "RemapMachineV8": "Remap Machine V8"}
 os.makedirs(os.path.join(R, "dist"), exist_ok=True)
 page = open(os.path.join(R, "tools", "builder_template.html"), encoding="utf-8").read()
 for name in TITLE:

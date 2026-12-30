@@ -71,9 +71,10 @@ class Firmware:
         assert hashlib.sha256(self.fw[o:o + end - a]).hexdigest() == sha, "unexpected data at 0x%08x" % a
         self.fw[o:o + end - a] = bytes(end - a)
 
-    def code(self, sources, defines=()):
-        """Compiles the .c/.s files, links them in the free area and returns {symbol: address}. Add 1 (Thumb) when using one."""
-        lk = _linker(); self.next_free = (self.next_free + 3) & ~3; lk.BASE = self.next_free
+    def code(self, sources, defines=(), at=None, end=None, known=()):
+        """Compiles the .c/.s files, links them in the free area and returns {symbol: address}. Add 1 (Thumb) when using one.
+        `at`..`end` picks another zeroed area; `known` = symbols of code already written, which the new code may call."""
+        lk = _linker(); self.next_free = (self.next_free + 3) & ~3; lk.BASE = at or self.next_free
         with tempfile.TemporaryDirectory() as d:
             objs = []
             for i, f in enumerate(sources):
@@ -81,8 +82,10 @@ class Firmware:
                 flags = CFLAGS + ["-D" + x for x in defines] if f.endswith(".c") else CFLAGS[:3]
                 subprocess.run(["clang"] + flags + ["-c", f, "-o", o], check=True)
                 objs.append(lk.Object(open(o, "rb").read()))
-            blob, symbols = lk.link(objs)
-        assert self.data(blob) == lk.BASE
+            blob, symbols = lk.link(objs, known)
+        assert not at or at + len(blob) <= end, "does not fit: %d bytes short" % (at + len(blob) - end)
+        assert self.data(blob, at) == lk.BASE
+        self.last_size = len(blob)
         return symbols
 
     def long_jump(self, a, old, target, call):

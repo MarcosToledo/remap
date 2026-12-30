@@ -45,7 +45,7 @@ while time.time()-t0<45:
             for j in range(1,5): touch(m,x+(x2-x)*j//4,y+(y2-y)*j//4,1); ps(m)
             check_paint(m,(n,'a',k))
         touch(m,x2 if dr else x,y2 if dr else y,0); ps(m,2)
-        if m.c.rd(ST)!=1: assert m.c.rd(ST)==7,k; tap(m,80,40); ps(m,4); tap(A,710,40); ps(A,1); tap(A,600,155); ps(A,3); tap(A,80,40); ps(A,4)
+        if m.c.rd(ST)!=1: assert m.c.rd(ST)==7,k; ps(m,6); tap(m,80,40); ps(m,4); tap(A,710,40); ps(A,1); tap(A,600,155); ps(A,6); tap(A,80,40); ps(A,4)
         check_paint(m,(n,'s',k))
         if m.img().getpixel((60,470))==(0,0,0) or y>=404: 
             im=m.img().crop((0,212,800,480))

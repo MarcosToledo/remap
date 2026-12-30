@@ -2,12 +2,13 @@
 
 # Remap OG
 
-- `RemapOGV4.bin`: V3 mais os tres controles rapidos ao segurar o nome do preset. Fonte nesta pasta.
+- `RemapOGV5.bin`: V4 mais todas as telas que ainda eram da Hotone. Fonte nesta pasta.
+- `RemapOGV4.bin`: V3 mais os tres controles rapidos ao segurar o nome do preset.
 - `RemapOGV3.bin`: V2 mais tocar no BPM = tempo e dourado so no que um footswitch ligou. Fonte em `v3/`.
 - `RemapOGV2.bin`: V1 mais o que a Remap Machine tinha (volume do preset e tempo, IN ao OUT na EDIT, cadeia no ajuste, lista em paginas). Fonte em `v2/`.
 - `RemapOGV1.bin`: v0.9.6 mais Jost e tela de ajuste. Fonte em `v1/`.
 
-Parte do .bin da v0.9.6 (``). Montar: `python3 build.py RemapOGV4.bin`.
+Parte do .bin da v0.9.6 (``). Montar: `python3 build.py RemapOGV5.bin`.
 Usa (pasta de trabalho original) e a Jost em (pasta de trabalho original). Precisa de clang, llvm e Pillow.
 
 - `remap.c`: tela de ajuste nova e troca de letra na hora de desenhar. `letters.h` é gerado.
@@ -43,3 +44,13 @@ V4:
 - CHOOSE usa o caminho do EXP PEDAL do menu (0x800AED8C) e `exp_tick` escolhe a linha 1 da lista 0x830 (selecao em +0x90) e avisa 0x45024.
 - Os footswitches fisicos nao passam por essas rotinas: seguem o caminho original (0x800A0291).
 - Testes: `quick.py`, `quick_choose.py` (CHOOSE igual ao caminho original), `quick_cases.py` (casos), `quick_random.py SEMENTE A|B` (ao acaso), `quick_cost.py` (custo).
+
+V5 (`panel.c` = base, `screens.c` = telas, `remap.c` = V1 a V4, `build.py` = remendos):
+- Cada dialogo da Hotone continua vivo com os controles fora da tela (x 820) e faz todo o trabalho. `take_over` troca a rotina da janela; o toque vira a mensagem que o controle original mandaria (`notify`, `knob_tap`, `knob_slide`).
+- Uma so funcao `draw` por tela serve para desenhar, achar o que esta sob o dedo e descobrir o que mudou (a cada 40 ms).
+- BACK do afinador e do looper apaga a janela na hora: por isso `panel` zera `win` no WM_DELETE. Sem isso a memoria corrompia e caia na tela de erro.
+- A Hotone desenhava direto no vidro as molduras do EXP (0x8124), a agulha do afinador (0x2BCC0), a moldura do reset (0xD506) e a do POSITION SELECT (0xC03C, 0xC05C): desligadas.
+- Mover bloco = tocar duas vezes no mesmo bloco na EDIT (dialogo 0x48828, janela em 0x20005484). Aviso de sobrecarga: 0x429E4. Faixa do knob: janela criada em 0x800AF1FC.
+- O codigo das telas fica no fim da area das letras (sobram 5,3 KB); `panel.c` e `remap.c` ficam na area antiga (sobra 1,1 KB).
+- COLOR (Global > DISPLAY) continua gravando a cor, mas nenhuma tela usa mais a cor da Hotone. LANGUAGE so aparece nos nomes da Global e no aviso; o resto e em ingles.
+- Testes: `screens_v5.py` (o que cada toque muda, toques ao acaso, salvar, mover bloco, aviso e knob).

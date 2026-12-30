@@ -1,6 +1,6 @@
 # Quick controls: opens by holding the name, drags, taps, CLOSE, CHOOSE
 from effect import *
-P='../out/OG4.bin'
+P='../out/OG5.bin'
 def Q(P=P,**k):
     m=new_machine(P); c=m.c; scene(m,tg=T,on=(1,2,3,7),**k); c.stubs[0x800b0166]=lambda c:None
     c.stubs[0x28ab8]=lambda c:(c.wr(0x20008bf2,c.r[0],2),c.r.__setitem__(0,0)); return m
