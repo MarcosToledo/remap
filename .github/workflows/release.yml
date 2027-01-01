@@ -6,7 +6,7 @@ on:
       edition:
         description: What to publish
         type: choice
-        options: [both, RemapOGV5, RemapMachineV8]
+        options: [both, RemapOGV6, RemapMachineV9]
       tested:
         description: Already tested on a real pedal
         type: boolean
@@ -22,7 +22,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}', EDITION: '${{ inputs.edition }}', TESTED: '${{ inputs.tested }}' }
         run: |
           python3 tools/make_builders.py
-          if [ "$EDITION" = both ]; then set -- RemapOGV5 RemapMachineV8; else set -- "$EDITION"; fi
+          if [ "$EDITION" = both ]; then set -- RemapOGV6 RemapMachineV9; else set -- "$EDITION"; fi
           for V in "$@"; do
             grep "$V.bin" patches/SHA256SUMS > SHA256SUMS
             { echo "Download **$V-builder.html**, open it in your browser and choose Hotone's official V2.2 file. It makes the firmware for you."; echo

@@ -14,12 +14,12 @@ the screen shows what each one controls. It comes in two editions with the same 
 > [!CAUTION]
 > Installing erases your user presets. You install it at your own risk.
 
-The author installed and tried Remap OG V5 and Remap Machine V8 on a real pedal.
+The author installed and tried Remap OG V5 and Remap Machine V8 on a real pedal. Remap OG V6 and Remap Machine V9, which fix three faults, have only run in an emulator so far.
 
 ## Install
 
 1. Download **Ampero Mini Firmware V2.2** from [Hotone's support page](https://www.hotone.com/support/12?expand=2).
-2. Download a builder from the [Releases page](../../releases): `RemapOGV5-builder.html` or `RemapMachineV8-builder.html`.
+2. Download a builder from the [Releases page](../../releases): `RemapOGV6-builder.html` or `RemapMachineV9-builder.html`.
 3. Open it in your browser and choose Hotone's file. Save the `.bin` it makes. Your file is not uploaded.
 4. In Ampero Editor, use **Export All Patches** and write down your GLOBAL settings. Close the editor and unplug power and USB.
 5. Hold **footswitch 1** while you connect power, then connect USB.
@@ -54,9 +54,9 @@ The screens that Remap OG V5 redraws, plus EDIT: global, EXP, drum, looper, tune
 
 - An early build froze on a real pedal and the cause was never found.
 - Factory presets, the IN/OUT meters and HSM Studio's scenes have no button on screen.
-- In Remap OG V5, a large EDIT button can cover the parameter values the second time you open EDIT. It comes from v0.9.6, was
+- In Remap OG, a large EDIT button can cover the parameter values the second time you open EDIT. It comes from v0.9.6, was
   seen only in the emulator, and does not change the sound or your presets.
-- The screens added in Remap OG V5 and Remap Machine V8 stay mostly in English when you pick another language.
+- The newer screens of both editions stay mostly in English when you pick another language.
 - Remap OG is always gold: GLOBAL > DISPLAY > COLOR still saves your choice but does not change the screens.
 
 ## Build from source

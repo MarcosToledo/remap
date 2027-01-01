@@ -1,4 +1,4 @@
-"""Builds RemapMachineV8.bin from the v0.9.6 .bin:  python3 build.py OUT.bin
+"""Builds RemapMachineV9.bin from the v0.9.6 .bin:  python3 build.py OUT.bin
 Writes nothing to the pedal."""
 import os, struct, sys
 sys.dont_write_bytecode = True
@@ -26,7 +26,7 @@ def mov(r, v, high):
     return struct.pack('<HH', (0xF2C0 if high else 0xF240) | v >> 12 | (v >> 11 & 1) << 10, (v >> 8 & 7) << 12 | r << 8 | v & 255)
 
 
-def build(out, name='RemapMachineV8'):
+def build(out, name='RemapMachineV9'):
     fw = patcher.Firmware(); header = fw.read(0x80222BD8, 36); at = START + 56; pieces.FULL = START; h = []
     # The 144 px font of v0.9.6 only has the glyphs it uses; the others point to zeros. Gathers those in a single corner.
     moved = 0
@@ -128,6 +128,7 @@ def build(out, name='RemapMachineV8'):
     fw.replace(0x80000242, struct.pack('<4h', 90, 100, 620, 280), struct.pack('<4h', 80, 90, 640, 300))      # The notice box
     fw.replace(0x800AF2E8, fw.read(0x800AF2E8, 4), jump(0x800AF2E8, symbols['machine_knob'], False))          # Volume of the physical knob
     fw.replace(0x800AF220, bytes.fromhex('5421'), bytes.fromhex('4e21')); fw.replace(0x800AF222, bytes.fromhex('8d23'), bytes.fromhex('9423'))      # Its window: from y=78, 148 high (was 84, 141)
+    fw.move_list_buffer(); fw.quiet_alarm()                                    # Faults that come from v0.9.6
     sha = fw.save(out)
     print(f'pictures and letters: {at - START} of {END - START} bytes; spare area: {fw.next_free - SPARE} of {SPARE_END - SPARE} bytes; empty glyphs moved: {moved}')
     import json; json.dump(symbols, open(out + '.sym', 'w'))

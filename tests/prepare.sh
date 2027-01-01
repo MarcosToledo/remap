@@ -13,8 +13,8 @@ fi
 cp "$R/tests/harness/"*.py "$W/tools/"; cp "$R/tests/og/"*.py "$W/og/"; cp "$R/tests/machine/"*.py "$W/m/"
 sed -i.bak "s#/root/work#$W#g" "$W"/{tools,og,m}/*.py; rm -f "$W"/*/*.py.bak
 cp "$R/work/base-v0.9.6.bin" "$W/fw/Ampero_Mini_custom_v0.9.6.bin"
-[ -f "$R/work/RemapOGV5.bin" ] && cp "$R/work/RemapOGV5.bin" "$W/out/OG5.bin"
-[ -f "$R/work/RemapMachineV8.bin" ] && cp "$R/work/RemapMachineV8.bin" "$W/out/M8.bin" && cp "$R/work/RemapMachineV8.bin.sym" "$W/out/M8.bin.sym"
+[ -f "$R/work/RemapOGV6.bin" ] && cp "$R/work/RemapOGV6.bin" "$W/out/OG5.bin"
+[ -f "$R/work/RemapMachineV9.bin" ] && cp "$R/work/RemapMachineV9.bin" "$W/out/M8.bin" && cp "$R/work/RemapMachineV9.bin.sym" "$W/out/M8.bin.sym"
 echo "Ready. Examples:"
 echo "  cd $W/og && OBJDUMP=llvm-objdump python3 quick_cases.py"
 echo "  cd $W/m  && OBJDUMP=llvm-objdump python3 play_v7.py 1 0"

@@ -386,7 +386,7 @@ static int whole_part(u32 f) {                                 /* float to integ
     int e = (int)(f >> 23 & 255) - 127, v = e < 0 ? 0 : e > 20 ? 1 << 20 : (int)((f & 0x7fffff) | 0x800000) >> (23 - e); return f >> 31 ? -v : v;
 }
 static void tuner_screen(void) {
-    static const char modes[3][7] = {"THRU", "BYPASS", "MUTE"}; int on = B32(HW + 0x550) == 1, off = whole_part(B32(HW + 0x15c)), mode = HW16(0x222), far = off < -100 || off > 100; if (mode > 2) mode = 0;
+    static const char modes[3][7] = {"THRU", "BYPASS", "MUTE"}; int on = B32(HW + 0x550) == 1, off = whole_part(B32(HW + 0x55c)), mode = HW16(0x222), far = off < -100 || off > 100; if (mode > 2) mode = 0;
     title("TUNER", 1); pane(24, 88, 548, 370); const char *s = item_text(0x803), *sharp = item_text(0x804); char t[4]; int n = 0; while (*s == ' ') s++;
     if (*s >= 'A' && *s <= 'G') t[n++] = *s;
     t[n] = 0; if (n) { text(148, 216, 300, keep(t), T190, CREAM, 1); while (*sharp == ' ') sharp++; if (*sharp || s[1] == '#' || s[1] == 'b') art(P_SHARP, 390, 112, 26, 50); } else text(148, 216, 300, "--", T62, DIM, 1);

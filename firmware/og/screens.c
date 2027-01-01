@@ -74,7 +74,7 @@ static void global_draw(void)
     } else if (t == G_FS) global_list(sub ? 2 : 0);
     else if (t == G_SCREEN) global_list(0);
     else if (t == G_ABOUT) {
-        char n[24]; const char *s = (const char *)0x8009f800u; u32 k = 0;                 /* "RemapOGV5 (HSM 1.1)" */
+        char n[24]; const char *s = (const char *)0x8009f800u; u32 k = 0;                 /* "RemapOGV6 (HSM 1.1)" */
         while (s[k] && s[k] != '(' && k < 23) { n[k] = s[k]; k++; }
         while (k && n[k - 1] == ' ') k--;
         n[k] = 0; text(0, 190, 800, 99, n, F80, INK, MID);

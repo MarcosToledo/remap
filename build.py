@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.join(HERE, "wo
 sys.path.insert(0, os.path.join(HERE, "tools"))
 import delta
 
-EDITIONS = {"og": "RemapOGV5.bin", "machine": "RemapMachineV8.bin"}
+EDITIONS = {"og": "RemapOGV6.bin", "machine": "RemapMachineV9.bin"}
 
 
 def main(args):

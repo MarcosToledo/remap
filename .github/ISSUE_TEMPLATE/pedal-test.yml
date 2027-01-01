@@ -4,7 +4,7 @@ labels: [pedal-test]
 body:
   - type: input
     id: version
-    attributes: { label: Version, description: "As shown in GLOBAL > About", placeholder: RemapOGV5 }
+    attributes: { label: Version, description: "As shown in GLOBAL > About", placeholder: RemapOGV6 }
     validations: { required: true }
   - type: textarea
     id: result

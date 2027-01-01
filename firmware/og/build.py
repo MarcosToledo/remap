@@ -1,4 +1,4 @@
-"""Builds RemapOGV5.bin from the v0.9.6 .bin:  python3 build.py OUT.bin
+"""Builds RemapOGV6.bin from the v0.9.6 .bin:  python3 build.py OUT.bin
 Writes nothing to the pedal."""
 import os, struct, sys
 sys.dont_write_bytecode = True
@@ -130,7 +130,7 @@ def screens(fw, symbols, at):
     symbols.update(new)
 
 
-def build(out, name='RemapOGV5'):
+def build(out, name='RemapOGV6'):
     fw = patcher.Firmware(); at = START; pairs = []
     for a in range(0x80286590, 0x802869F0, 8):             # Gathers the empty glyphs in a corner that stays zeroed
         w, av, bpl, z, p = struct.unpack('<BBBBI', fw.read(a, 8))
@@ -183,6 +183,7 @@ def build(out, name='RemapOGV5'):
     for where, old, new in ((0x800A39DC, 0x800ADFFE, 'play_paint'), (0x800A39E4, 0x800AE928, 'play_touch'), (0x800A3936, 0x800AEC1E, 'play_tick')):
         fw.replace(where, jump(where, old, True), jump(where, symbols[new], True))
     fw.replace(0x8009F800, b'CUSTOM v0.9.6(HSM 1.1)'.ljust(28, b'\0'), (name + ' (HSM 1.1)').encode().ljust(28, b'\0'))
+    fw.move_list_buffer(); fw.quiet_alarm()                                    # Faults that come from v0.9.6
     sha = fw.save(out)
     print(f'letters: {at - START} of {END - START} bytes; code: {fw.next_free - patcher.FREE[0][0]} bytes'); print(out, sha)
     return symbols

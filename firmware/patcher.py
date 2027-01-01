@@ -29,6 +29,12 @@ def _linker():
     return linker
 
 
+def _call(a, target):
+    """Thumb BL from a to target."""
+    d = target - (a + 4); sg = d >> 24 & 1; j1 = (d >> 23 & 1) ^ sg ^ 1; j2 = (d >> 22 & 1) ^ sg ^ 1
+    return struct.pack("<HH", 0xF000 | sg << 10 | d >> 12 & 0x3FF, 0xD000 | j1 << 13 | j2 << 11 | d >> 1 & 0x7FF)
+
+
 class Firmware:
     def __init__(self, base=BASE, sha=BASE_SHA256):
         self.fw = bytearray(open(base, "rb").read())
@@ -101,6 +107,19 @@ class Firmware:
         j1 = (d >> 23 & 1) ^ sg ^ 1; j2 = (d >> 22 & 1) ^ sg ^ 1
         self.replace(a, old, struct.pack("<HH", 0xF000 | sg << 10 | d >> 12 & 0x3FF,
                    (0xD000 if call else 0x9000) | j1 << 13 | j2 << 11 | d >> 1 & 0x7FF))
+
+    def move_list_buffer(self):
+        """The preset list of v0.9.6 reads each preset into a buffer that ends where the names start, and Hotone's flash driver
+        writes 4 bytes past the end: the first name lost its first letters and showed as NO NAME. Gives the buffer its own room."""
+        def mov(op, v):                                                       # movw/movt r5, #v
+            return struct.pack("<HH", op | (v >> 11 & 1) << 10 | v >> 12, (v >> 8 & 7) << 12 | 5 << 8 | v & 0xFF)
+        at = self.data(bytes(0x230))
+        self.replace(0x800B01FA, mov(0xF240, 0x0CA9), mov(0xF240, at & 0xFFFF)); self.replace(0x800B0206, mov(0xF2C0, 0x800B), mov(0xF2C0, at >> 16))
+
+    def quiet_alarm(self):
+        """Leaving a screen no longer sets off the freeze alarm of v0.9.6 (see shared.c)."""
+        target = self.code([os.path.join(HERE, "shared.c")])["alarm_check"]
+        self.replace(0x800A027A, _call(0x800A027A, 0x800A1908), _call(0x800A027A, target))
 
     def checksum(self):
         return sum(self.fw[48:]) & 0xFF

@@ -53,6 +53,9 @@ TESTS = [                           # name, folder, command, how to read the res
     ("Machine: saving a preset", "m", "screens_v8.py save", golden("screens_v8-save")),
     ("Machine: opening screens again and again", "m", "screens_v8.py windows", has("windows ok")),
     *[("Machine: screen %d, random taps" % s, "m", "screens_v8.py leftovers %d 1" % s, has("compared enough differences 0")) for s in (3, 4, 5, 6, 7, 8, 10, 13)],
+    ("Machine: the tuner marker moves", "m", "tuner_bar.py", has("marker follows")),
+    *[("%s: preset list read by the real flash driver" % n, "m", "preset_list.py ../out/%s.bin" % b, lambda o: o.count("list ok") == 2) for n, b in (("OG", "OG5"), ("Machine", "M8"))],
+    *[("%s: freeze alarm" % n, "m", "alarm.py ../out/%s.bin" % b, lambda o: o.count("false alarms 0 freeze noticed 1") == 7) for n, b in (("OG", "OG5"), ("Machine", "M8"))],
 ]
 
 
