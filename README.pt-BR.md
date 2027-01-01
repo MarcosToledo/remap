@@ -9,7 +9,7 @@ escolher, e a tela mostra o que cada um controla. Há duas edições, com as mes
 > [!CAUTION]
 > Instalar apaga os seus presets. A instalação é por sua conta e risco.
 
-O autor instalou e testou o Remap OG V5 e o Remap Machine V8 numa pedaleira de verdade. O Remap OG V6 e o Remap Machine V9, que corrigem três falhas, ainda só rodaram em emulador.
+O autor instalou e testou o Remap OG V5 e o Remap Machine V8 numa pedaleira de verdade. O Remap OG V6 e o Remap Machine V9 corrigem falhas encontradas neles: veja o [histórico](CHANGELOG.md).
 
 Um exemplo do que muda: ao abrir um efeito para ajustar ou trocar o modelo, a cadeia inteira continua no alto da tela.
 Toque em outro bloco ali e passe direto para ele, sem voltar para a EDIT.
